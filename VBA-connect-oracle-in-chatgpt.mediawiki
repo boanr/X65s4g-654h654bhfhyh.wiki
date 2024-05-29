@@ -1,3 +1,4 @@
+<source lang="vb">
 Sub ImportDataFromOracle()
     Dim conn As Object
     Dim rs As Object
@@ -77,3 +78,4 @@ ErrorHandler:
         If conn.State = 1 Then conn.Close
     End If
 End Sub
+</source>
