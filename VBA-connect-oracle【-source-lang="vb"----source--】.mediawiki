@@ -1,3 +1,4 @@
+<source lang="vb">
 Sub connectOracle()
     '1. 引用ADO工具
     '2. 創建連接對象
@@ -9,3 +10,4 @@ Sub connectOracle()
     conn.Close 
     Set conn = Nothing
 End Sub
+</source>
