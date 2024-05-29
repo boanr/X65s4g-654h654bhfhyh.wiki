@@ -1,0 +1,59 @@
+問題:
+讓如果我想用VBA連結oracle，VBA寫在檔名"A"，用兩個sql表達式為式1跟式2，分別輸出在桌面上檔名b.XLSX&C.xlsx
+<source lang="vb">
+Sub ExportOracleDataToExcel()
+    '1. 設置ADO引用
+    Dim conn As New ADODB.Connection
+    Dim rs As New ADODB.Recordset
+    Dim connStr As String
+    Dim sql1 As String, sql2 As String
+    Dim wb1 As Workbook, wb2 As Workbook
+    Dim ws1 As Worksheet, ws2 As Worksheet
+    Dim desktopPath As String
+    
+    '2. 設置連接字符串
+    connStr = "Driver={Oracle in OraClient11g_home1};Dbq=TNS服務名;Uid=數據庫登錄賬戶;Pwd=數據庫登錄密碼;"
+    
+    '3. 打開連接
+    conn.Open connStr
+    
+    '4. 定義SQL查詢
+    sql1 = "SELECT * FROM 表1" ' 替換為實際的SQL查詢
+    sql2 = "SELECT * FROM 表2" ' 替換為實際的SQL查詢
+    
+    '5. 獲取桌面路徑
+    desktopPath = Environ("USERPROFILE") & "\Desktop\"
+    
+    '6. 執行SQL查詢1並導出到b.xlsx
+    rs.Open sql1, conn
+    Set wb1 = Workbooks.Add
+    Set ws1 = wb1.Sheets(1)
+    For i = 0 To rs.Fields.Count - 1
+        ws1.Cells(1, i + 1).Value = rs.Fields(i).Name
+    Next i
+    ws1.Range("A2").CopyFromRecordset rs
+    wb1.SaveAs Filename:=desktopPath & "b.xlsx"
+    wb1.Close SaveChanges:=False
+    rs.Close
+    
+    '7. 執行SQL查詢2並導出到c.xlsx
+    rs.Open sql2, conn
+    Set wb2 = Workbooks.Add
+    Set ws2 = wb2.Sheets(1)
+    For i = 0 To rs.Fields.Count - 1
+        ws2.Cells(1, i + 1).Value = rs.Fields(i).Name
+    Next i
+    ws2.Range("A2").CopyFromRecordset rs
+    wb2.SaveAs Filename:=desktopPath & "c.xlsx"
+    wb2.Close SaveChanges:=False
+    rs.Close
+    
+    '8. 關閉連接
+    conn.Close
+    Set conn = Nothing
+    Set rs = Nothing
+    
+    MsgBox "數據已成功導出到桌面上的b.xlsx和c.xlsx！"
+End Sub
+
+</source>"
