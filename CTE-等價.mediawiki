@@ -25,6 +25,7 @@ select
 e.欄位一
 e.欄位二
 e.欄位三
+d.新欄位一
 from 表e as e
 inner join 表d as d
 on e.欄位三=d.欄位一
