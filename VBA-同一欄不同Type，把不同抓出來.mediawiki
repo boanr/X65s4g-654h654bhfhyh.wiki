@@ -1,0 +1,54 @@
+表格是 其中一個為NULL 及 兩個重複
+<source lang="vb">
+WITH T_Product AS (
+    SELECT ProductName, ThisStep
+    FROM ForXintec.dbo.TSV
+    WHERE ProductName LIKE 'T%'
+),
+V_Product AS (
+    SELECT ProductName, ThisStep
+    FROM ForXintec.dbo.TSV
+    WHERE ProductName LIKE 'V%'
+),
+Joined_Product  AS (
+SELECT T_Product.ThisStep , V_Product.ThisStep AS COMPARE
+from T_Product
+LEFT JOIN V_Product ON T_Product.ThisStep=V_Product.ThisStep
+UNION
+SELECT T_Product.ThisStep AS COMPARE , V_Product.ThisStep 
+from V_Product
+LEFT JOIN T_Product ON V_Product.ThisStep=T_Product.ThisStep
+)
+select * from Joined_Product
+</source>"
+把NULL那一列的抓出來，但要確保比較方非0
+<source lang="vb">
+WITH T_Product AS (
+    SELECT ProductName, ThisStep
+    FROM ForXintec.dbo.TSV
+    WHERE ProductName LIKE 'T%'
+),
+V_Product AS (
+    SELECT ProductName, ThisStep
+    FROM ForXintec.dbo.TSV
+    WHERE ProductName LIKE 'V%'
+),
+Joined_Product  AS (
+SELECT T_Product.ThisStep , V_Product.ThisStep AS COMPARE
+from T_Product
+LEFT JOIN V_Product ON T_Product.ThisStep=V_Product.ThisStep
+UNION
+SELECT T_Product.ThisStep AS COMPARE , V_Product.ThisStep 
+from V_Product
+LEFT JOIN T_Product ON V_Product.ThisStep=T_Product.ThisStep
+)
+SELECT 								
+	 CASE WHEN Joined_Product.ThisStep is null   then				Joined_Product.COMPARE  end			
+FROM Joined_Product								
+WHERE  Joined_Product.COMPARE IS NOT NULL 	
+union 
+SELECT 								
+	 CASE WHEN Joined_Product.COMPARE is null   then				Joined_Product.ThisStep  end			
+FROM Joined_Product								
+WHERE  Joined_Product.ThisStep IS NOT NULL 	
+</source>"
