@@ -1,0 +1,10 @@
+當今天使用left join的時候，切記要用on，如果今天強行合體要用ON(1=1)
+<source lang="sql">
+SELECT T1.ThisStep
+From ForXintec.dbo.TSV AS T1
+left join ForXintec.dbo.TSV AS T2 ON(1=1)
+left join ForXintec.dbo.TSV AS T3 ON(1=1)
+WHERE (T3.ProductName  !=T2.ProductName AND T1.ProductName  !=T2.ProductName AND T1.ProductName  !=T3.ProductName)
+AND(T1.ThisStep=T2.ThisStep AND T1.ThisStep=T3.ThisStep AND T2.ThisStep=T3.ThisStep)
+GROUP BY T1.ThisStep
+</source>"
