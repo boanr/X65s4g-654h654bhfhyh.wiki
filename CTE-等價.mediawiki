@@ -30,3 +30,18 @@ from 表e as e
 inner join 表d as d
 on e.欄位三=d.欄位一
 </source>"
+
+
+<source lang="sql">
+"WITH CombinedData AS (" & _
+          "SELECT * FROM [sa1] UNION ALL " & _
+          "SELECT * FROM [sa2] UNION ALL " & _
+          "SELECT * FROM [sa3] UNION ALL " & _
+          "SELECT * FROM [sb1] UNION ALL " & _
+          "SELECT * FROM [sb2] UNION ALL " & _
+          "SELECT * FROM [sb3] UNION ALL " & _
+          "SELECT * FROM [sc1] UNION ALL " & _
+          "SELECT * FROM [sc2] UNION ALL " & _
+          "SELECT * FROM [sc3]) " & _
+          "SELECT * FROM CombinedData WHERE [Age] > 20"
+</source>"
