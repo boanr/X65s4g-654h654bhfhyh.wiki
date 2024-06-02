@@ -5,3 +5,11 @@ This sentence uses `$` delimiters to show math inline:  $\sqrt{3x-1}+(1+x)^2$
 $\color{white}{\textsf{lorem ipsum}}$
 
 
+【招式1：部分選取】Shift + 上下左右
+在Excel中要選取部分儲存格，最基本的部分選取方式就是Shift+方向鍵，和平常在任何界面與軟體中選取文字時的邏輯一樣。
+
+【招式2：跳到資料盡頭】Ctrl + 上下左右
+Ctrl鍵絕對是使用Excel最好的搭檔，無數的快捷鍵都是Ctrl起頭，首先介紹的CtRL+方向鍵 讓你即使面對成千上萬比資料的Excel檔也能隨心所欲的跳上跳下，保證大幅提升效率。
+
+【招式3：選到資料盡頭】Ctrl + Shfit+上下左右
+上一招的進階應用就是Ctrl+Shfit+方向鍵 ，讓你能將整列或整欄的資料直接全選，搭配複製貼上快捷鍵(Ctrl+C 、Ctrl+V )，讓你處理任何資料都簡單順暢。
