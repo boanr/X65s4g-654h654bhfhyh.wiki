@@ -3,3 +3,10 @@
   * [connect-oracle](https://github.com/boanr/X08201/wiki/VBA-connect-oracle)
   * [connect-oracle-in-chatgpt](https://github.com/boanr/X08201/wiki/VBA-connect-oracle-in-chatgpt)
   * [VBA-connect-oracle-to-desktop-xlsx](https://github.com/boanr/X08201/wiki/VBA-connect-oracle-to-desktop-xlsx)
+
+## Xintec 新生訓練
+* [](https://github.com/boanr/X08201/wiki/%E7%B7%A8%E7%A2%BC%E5%8E%9F%E5%89%87)
+* [](https://github.com/boanr/X08201/wiki/%E7%B6%B2%E5%9D%80%E7%94%A8)
+* [](https://github.com/boanr/X08201/wiki/%E6%A9%9F%E5%8F%B0%E8%BD%89%E6%8F%9B%E5%90%8D%E8%A9%9E%E8%A7%A3%E9%87%8B)
+* [](https://github.com/boanr/X08201/wiki/%E5%90%8D%E8%A9%9E%E8%A7%A3%E9%87%8B)
+* [](https://github.com/boanr/X08201/wiki/%E5%82%B3%E9%81%9E%E8%B3%87%E6%96%99%E9%A0%88%E7%9F%A5)
