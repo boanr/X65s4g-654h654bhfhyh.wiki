@@ -3,7 +3,8 @@
   * [connect-oracle](https://github.com/boanr/X08201/wiki/VBA-connect-oracle)
   * [connect-oracle-in-chatgpt](https://github.com/boanr/X08201/wiki/VBA-connect-oracle-in-chatgpt)
   * [VBA-connect-oracle-to-desktop-xlsx](https://github.com/boanr/X08201/wiki/VBA-connect-oracle-to-desktop-xlsx)
-  *[vba 賦值方法就是 自己=自己加上1]()
+  *[vba 賦值方法就是 自己=自己加上1](https://github.com/boanr/X08201/wiki/vba-%E8%B3%A6%E5%80%BC%E6%96%B9%E6%B3%95%E5%B0%B1%E6%98%AF-%E8%87%AA%E5%B7%B1=%E8%87%AA%E5%B7%B1%E5%8A%A0%E4%B8%8A1)
+
 ## SQL
  * [同一欄位比不同](https://github.com/boanr/X08201/wiki/sql-%E5%90%8C%E4%B8%80%E6%AC%84%E4%B8%8D%E5%90%8CType%EF%BC%8C%E6%8A%8A%E4%B8%8D%E5%90%8C%E6%8A%93%E5%87%BA%E4%BE%86)
 * [SQL執行順序](https://github.com/boanr/X08201/wiki/SQL%E8%AA%9E%E5%8F%A5%E5%9F%B7%E8%A1%8C%E9%A0%86%E5%BA%8F%E7%94%A8)
