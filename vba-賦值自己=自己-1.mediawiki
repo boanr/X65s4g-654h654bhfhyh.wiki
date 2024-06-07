@@ -1,0 +1,20 @@
+<source lang="vb">
+function incrementCellValue() {
+  // Get the active spreadsheet
+  var sheet = SpreadsheetApp.getActiveSheet();
+
+  // Specify the row and column of the cell you want to increment
+  var row = 1;
+  var col = 5;
+
+  // Get the current value of the cell
+  var currentValue = sheet.getRange(row, col).getValue();
+
+  // Increment the value
+  var newValue = currentValue + 1;
+
+  // Set the new value back to the cell
+  sheet.getRange(row, col).setValue(newValue);
+}
+
+</source>"
