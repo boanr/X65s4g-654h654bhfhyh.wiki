@@ -3,7 +3,7 @@
 任務一:知道所有員工的列表，用以下下列的語句來解決問題:
 <source lang="vb">
 Select customer_id from orders where employe_id in (1,2,3,4,8) group by customer_id
-Having count(distinct employee_id)=5 
+HAVING count(distinct employee_id)=5 
 #總共五個員工
 </source>
 任務二:無法得知所有美國的employee_id列表，但是有很多很多美國員工，任務一的SQL語句會很長
