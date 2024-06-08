@@ -7,6 +7,7 @@
 
 ## SQL
  * [chapter 2 子查詢intro](https://github.com/boanr/X08201/wiki/Chapter2-%E5%AD%90%E6%9F%A5%E8%A9%A2intro)
+ * [Chapter2.1 獨立子查詢加上比較快的寫法](https://github.com/boanr/X08201/wiki/Chapter2.1-%E7%8D%A8%E7%AB%8B%E5%AD%90%E6%9F%A5%E8%A9%A2%E5%8A%A0%E4%B8%8A%E6%AF%94%E8%BC%83%E5%BF%AB%E7%9A%84%E5%AF%AB%E6%B3%95)
  * [同一欄位比不同](https://github.com/boanr/X08201/wiki/sql-%E5%90%8C%E4%B8%80%E6%AC%84%E4%B8%8D%E5%90%8CType%EF%BC%8C%E6%8A%8A%E4%B8%8D%E5%90%8C%E6%8A%93%E5%87%BA%E4%BE%86)
 * [SQL執行順序](https://github.com/boanr/X08201/wiki/SQL%E8%AA%9E%E5%8F%A5%E5%9F%B7%E8%A1%8C%E9%A0%86%E5%BA%8F%E7%94%A8)
 ## Xintec 新生訓練
