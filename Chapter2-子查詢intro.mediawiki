@@ -1,15 +1,13 @@
-重點:在一個select語句的where中再插入select語句
-ex:select * from t1 where column1=(select column1 from t2) 紅字必須
+# 本節重點:在一個select語句的where中再插入select語句
+<source lang="vb">
+select * from t1 where column1=(select column1 from t2)
+</source> 左(跟右)是必須!!
 一個常見的子查詢-有兩個表，T1 & T2，在T1中與T2的欄位column2最大值相符的是哪張表
+<source lang="vb">
 Select column1 from t1 where column1=(select max(column2) from t2)
-	子查詢中可搭配Any、In、Some做使用
-	運算符包含=, !=, >, >=, <, <=，主要用數值資料
-Any 指的是對於子查詢返回列中任一數值，如果比較結果為true，則返回true。
-第一:Any()
-	=any(select …) 也可以表達in(select …)
-Ex:select s1 from t1 where s1>any(select s1 from t2)
-假設表t1有一行包含(10)；如果表t2包含(21,14,7)，則表達式is True
-第二:Select aCOL where A <> Some (Select Bcol form B) 代表有部分B與A不相等
-第三:All()
-必須搭配操作符一起使用。表示 對於子查詢返回的列中的所有值，若比較結果為true，則返回true
-	<>all 也可以表達not in
+</source>
+
+# 子查詢中可搭配Any、In、Some做使用
+##Any()注意 【=any(select …) 也可以表達in(select …)】<source lang="vb">select s1 from t1 where s1>any(select s1 from t2)</source>假設表t1有一行包含(10)；如果表t2包含(21,14,7)，則表達式is True
+##Some <source lang="vb">Select aCOL where A <> Some (Select Bcol form B)</source>代表有部分B與A不相等
+##All()必須搭配操作符一起使用。表示 對於子查詢返回的列中的所有值，若比較結果為true，則返回true注意 【<>all 也可以表達not in】
