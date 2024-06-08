@@ -2,14 +2,20 @@
 從數據庫返回每個美國員工至少處理過一個訂單的所有客戶，這裡需要從所有美國員工集合中來劃分訂單的集合，並得到期望匹配的客戶集合，這是不簡單的任務，因為需要對每一個客戶檢查多行以判斷是否有匹配。<br>
 任務一:知道所有員工的列表，用以下下列的語句來解決問題:
 <source lang="SQL">
-Select customer_id from orders where employe_id in (1,2,3,4,8) group by customer_id
-HAVING count(distinct employee_id)=5 
+Select customer_id from orders 
+  where employe_id in (1,2,3,4,8) 
+  group by customer_id
+  HAVING count(distinct employee_id)=5 
 #總共五個員工
 </source>
 任務二:無法得知所有美國的employee_id列表，但是有很多很多美國員工，任務一的SQL語句會很長
 <source lang="SQL">
-Select customer_id from orders where employee_id in (select employee_id from employee_table where country=’USA’)
-GROUP BY customer_id having count(distinct employee_id)=(select count(*) from where country=’USA’)
+Select customer_id from orders 
+where employee_id in 
+      (select employee_id from employee_table where country=’USA’)
+GROUP BY customer_id 
+having 
+      count(distinct employee_id)=(select count(*) from where country=’USA’)
 </source>
 首先是子查詢 根據customer_id作為基本集合
 {| class="wikitable"
@@ -113,12 +119,16 @@ HAVING 子句过滤：
 <br>【慢!】<br>
 查詢邏輯是:子查詢回傳M行但沒形成表，然後假設where語句回傳N行，讓子查詢會被檢查N次，也就是M*N行，在輸出N行，TOTAL就是N+M*N<br>
 <source lang="SQL">
-Select order_id,costomer_id,employee_id,orderdate from orders as A where orderdate in (select max(orderdate) from orders group by (data_format(orderdate,’%Y%m’)))
+Select order_id,costomer_id,employee_id,orderdate from orders as A 
+  where orderdate in 
+        (select max(orderdate) from orders group by (data_format(orderdate,’%Y%m’)))
 </source>
 <br>【快!】<br>
 在子查詢先輸出表1後，WHERE直接抓N行，TOTAL就是M+N<br>
 <source lang="SQL">
-Select order_id,costomer_id,employee_id,orderdate from orders as A where EXISTS (select * from  (select max(orderdate) as orderdate from orders group by (data_format(orderdate,’%Y%m’)) as B
-Where A.orderdate=B.orderdate)
+Select order_id,costomer_id,employee_id,orderdate from orders as A 
+   where EXISTS 
+     (select * from  (select max(orderdate) as orderdate from orders group by (data_format(orderdate,’%Y%m’)) as B
+         Where A.orderdate=B.orderdate)
 </source><br>
 
