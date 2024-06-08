@@ -19,8 +19,8 @@ where orderdate in
 </source>
 再有設定唯一索引值的前提下，可將子查詢寫成派生表與首行SELECT做連接，以避免多次反覆查詢<br>
 <source lang="SQL">
-select O.order_id,O.customer_id,O.employee_id,O2.orderdate,O2.requireddate from orders as O,
-(select employee_id,max(orderdate) AS orderdate from orders  GROUP BY employee_id) as O2 
+select O.order_id,O.customer_id,O.employee_id,O2.orderdate,O2.requireddate from orders AS O,
+(select employee_id,max(orderdate) AS orderdate from orders  GROUP BY employee_id) AS O2 
 where O.employee_id=O2.employee_id
 </source>
 ----------------------------------------------------------------------------------------------------------------
