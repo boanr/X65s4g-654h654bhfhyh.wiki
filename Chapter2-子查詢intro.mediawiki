@@ -1,6 +1,8 @@
 # 本節重點:在一個select語句的where中再插入select語句
 # NOT DO =>WHERE裡做用AND做兩次子查詢 
-# TO BE  =>WHERE裡做  只 做一次子查詢 
+# NOT DO =>WHERE裡塞了一個子查詢 
+# TO BE  =>WHERE裡做  只 做一次子查詢
+# TO BE  =>WHERE裡將那一個子查詢給實例化， SELECT * FROM(子查詢)，再裝到受詞表上的WHERE
 <source lang="vb">
 select * from t1 where column1=(select column1 from t2)
 </source> 左(跟右)是必須!!
