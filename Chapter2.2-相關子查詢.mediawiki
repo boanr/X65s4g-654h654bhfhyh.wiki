@@ -35,9 +35,10 @@ from
             WHERE A.employee_id=B.employee_id)
     (SELECT MAX(order_id) FROM orders AS B 
             WHERE A.employee_id=B.employee_id)
+</source>
 ----------------------------------------------------------------------------------------------------------------
 當然上面那方式不快，因為 AS B是子循環的orders做別名，他是暫存記憶體而不是一張實表，應該將表名使用別名上，如AS，並讓表明的欄位名稱一致，如as，方法如下:
-</source>
+
 <source lang="SQL">
 SELECT TB3.order_id,
        TB1.customer_id,TB1.employee_id,
