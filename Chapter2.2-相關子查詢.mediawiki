@@ -1,0 +1,56 @@
+相關子查詢是指引用了外部查詢列的子查詢，即子查詢會對外部查詢的每列進行計算! 通常相關子查詢使用派生表較為快速 <br>
+【【記住】】絕對不要再做 相關子查詢時使用SELECT * FROM (子查詢 where(子查詢))，會查很久，不要!!!!<br>
+派生表（Derived Table）是指在FROM子句中定義的子查询，【它會產生一個臨時表格，供主查詢使用】。派生表常常用作主查询中的一个虚拟表格，主要目的是简化复杂查询的编写和理解。<br>
+----------------------------------------------------------------------------------------------------------------
+在兩個相關表下，將主詞的表做成派生表，並提取自己主詞的表要的欄位與受詞的表有相同欄位的指定索引欄位，做成派生表與受詞的表共同寫進WHERE裡
+----------------------------------------------------------------------------------------------------------------
+進入正題，舉例:<br>
+要查詢每個員工最大訂單日期的訂單日期的訂單，因為一個員工可能有多個訂單具有相同的訂單日期，所以可能會對每個員工返回多列數據。【此題為同一張表做內查詢】<br>
+可能的方案為
+<source lang="SQL">
+select order_id,customer_id,employee_id,orderdate,requireddate from orders
+where orderdate in
+(select max(orderdate) from orders group by employee_id)
+</source>
+<font color=red>事實上，這個解決方案是錯的，會包含正確的訂單，但是也可能包含不是用戶最大訂單日期的訂單</font> <br>
+應該要子查詢包含外部employee_id匹對<br>
+<source lang="SQL">
+select order_id,customer_id,employee_id,orderdate,requireddate from orders as O
+where orderdate in
+(select max(orderdate) from orders as O2 where O.employee_id=O2.employee_id)
+</source>
+再有設定唯一索引值的前提下，可將子查詢寫成派生表與首行SELECT做連接，以避免多次反覆查詢<br>
+<source lang="SQL">
+select O.order_id,O.customer_id,O.employee_id,O2.orderdate,O2.requireddate from orders as O,
+(select employee_id,max(orderdate) AS orderdate from orders  GROUP BY employee_id) as O2 
+where O.employee_id=O2.employee_id
+</source>
+----------------------------------------------------------------------------------------------------------------
+如果要多表做相關子查詢，以上述來說，employee_id=2的員工有多筆訂單，只想返回員工最新的那筆訂單即order_id最大，讓開始!<br>
+<source lang="SQL">
+SELECT order_id,
+       customer_id,employee_id,
+       orderdate,requireddate,
+from 
+    orders as A,
+    (SELECT MAX(orderdate) From orders  AS B 
+            WHERE A.employee_id=B.employee_id)
+    (SELECT MAX(order_id) FROM orders AS B 
+            WHERE A.employee_id=B.employee_id)
+----------------------------------------------------------------------------------------------------------------
+當然上面那方式不快，因為 AS B是子循環的orders做別名，他是暫存記憶體而不是一張實表，應該將表名使用別名上，如AS，並讓表明的欄位名稱一致，如as，方法如下:
+</source>
+<source lang="SQL">
+SELECT TB3.order_id,
+       TB1.customer_id,TB1.employee_id,
+       TB2.orderdate,TB2.requireddate,
+from 
+    orders AS TB1,
+    (SELECT employee_id,MAX(orderdate) as orderdate FROM orders group by employee_id) AS TB2
+    (SELECT employee_id,MAX(order_id) as order_id FROM orders group by employee_id) AS TB3   
+WHERE 
+     TB1.employee_id=TB2.employee_id
+AND  TB1.orderdate=TB2.orderdate
+AND  TB3.employee_id=TB1.employee_id
+AND  TB3.order_id =TB1.order_id 
+</source>
