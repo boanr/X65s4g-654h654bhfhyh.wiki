@@ -1,4 +1,6 @@
 # 本節重點:在一個select語句的where中再插入select語句
+# NOT DO =>SELECT * FROM (子查詢 where(子查詢))
+# TO BE  =>SELECT * FROM (子查詢 WHERE TB1.欄位=TB2.欄位)
 <source lang="vb">
 select * from t1 where column1=(select column1 from t2)
 </source> 左(跟右)是必須!!
