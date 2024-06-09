@@ -57,6 +57,8 @@ GROUP BY PRODUCT;
 SELECT DATE, SUM(SALE_COUNT) AS TOTAL_SALES
 FROM your_table_name
 GROUP BY DATE;
+</source>
+運作後~~
 {| class="wikitable"
 |+ 按DATE分组
 |-
@@ -68,6 +70,4 @@ GROUP BY DATE;
 |-
 | 2024-06-07 || 2
 |}
-
-</source>
 
