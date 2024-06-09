@@ -26,7 +26,7 @@ SELECT PRODUCT_TYPE, SUM(SALE_COUNT) AS TOTAL_SALES
 FROM your_table_name
 GROUP BY PRODUCT_TYPE;
 </source>
-運作後~~
+運作後~~<br>
 {| class="wikitable"
 |+ 按PRODUCT_TYPE分组
 |-
@@ -42,7 +42,7 @@ SELECT PRODUCT, SUM(SALE_COUNT) AS TOTAL_SALES
 FROM your_table_name
 GROUP BY PRODUCT;
 </source>
-運作後~~
+運作後~~<br>
 {| class="wikitable"
 |+ 按PRODUCT分组
 |-
@@ -60,7 +60,7 @@ SELECT DATE, SUM(SALE_COUNT) AS TOTAL_SALES
 FROM your_table_name
 GROUP BY DATE;
 </source>
-運作後~~
+運作後~~<br>
 {| class="wikitable"
 |+ 按DATE分组
 |-
