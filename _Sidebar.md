@@ -6,6 +6,7 @@
   * [vba 賦值方法就是 自己=自己加上1](https://github.com/boanr/X08201/wiki/vba-%E8%B3%A6%E5%80%BC%E6%96%B9%E6%B3%95%E5%B0%B1%E6%98%AF-%E8%87%AA%E5%B7%B1=%E8%87%AA%E5%B7%B1%E5%8A%A0%E4%B8%8A1)
 
 ## SQL
+ * [CHAPTER 1 GROUP BY 不同資料格式的運作邏輯](https://github.com/boanr/X08201/wiki/CHAPTER-1-GROUP-BY-%E4%B8%8D%E5%90%8C%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F%E7%9A%84%E9%81%8B%E4%BD%9C%E9%82%8F%E8%BC%AF)
  * [chapter 2 子查詢intro](https://github.com/boanr/X08201/wiki/Chapter2-%E5%AD%90%E6%9F%A5%E8%A9%A2intro)
  * [Chapter2.1 獨立子查詢加上比較快的寫法](https://github.com/boanr/X08201/wiki/Chapter2.1-%E7%8D%A8%E7%AB%8B%E5%AD%90%E6%9F%A5%E8%A9%A2%E5%8A%A0%E4%B8%8A%E6%AF%94%E8%BC%83%E5%BF%AB%E7%9A%84%E5%AF%AB%E6%B3%95)
  * [Chapter2.2 相關子查詢](https://github.com/boanr/X08201/wiki/Chapter2.2-%E7%9B%B8%E9%97%9C%E5%AD%90%E6%9F%A5%E8%A9%A2)
