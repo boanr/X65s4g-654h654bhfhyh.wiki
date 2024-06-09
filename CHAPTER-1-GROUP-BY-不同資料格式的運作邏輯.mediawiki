@@ -1,4 +1,4 @@
-必要格式 SELECT group_by_Column,統計函數 from 表名 GROUP BY group_by_Column，
+必要格式 SELECT group_by_Column,統計函數 from 表名 GROUP BY group_by_Column <br>
 【記住】:使用group by後，該表名非group_by_Column的其他欄位不得寫在select裡會出錯
 示範表格
 
