@@ -1,7 +1,7 @@
 示範表格
 
 {| class="wikitable"
-|+ 示例数据表
+|+ 示例DATA TABLE
 |-
 ! ID !! PRODUCT !! SALE_COUNT !! DATE !! PRODUCT_TYPE
 |-
@@ -26,7 +26,7 @@ GROUP BY PRODUCT_TYPE;
 </source>
 運作後~~
 {| class="wikitable"
-|+ 按PRODUCT_TYPE分组的总销售量
+|+ 按PRODUCT_TYPE分组
 |-
 ! PRODUCT_TYPE !! TOTAL_SALES
 |-
@@ -42,7 +42,7 @@ GROUP BY PRODUCT;
 </source>
 運作後~~
 {| class="wikitable"
-|+ 按PRODUCT分组的总销售量
+|+ 按PRODUCT分组
 |-
 ! PRODUCT !! TOTAL_SALES
 |-
@@ -58,7 +58,7 @@ SELECT DATE, SUM(SALE_COUNT) AS TOTAL_SALES
 FROM your_table_name
 GROUP BY DATE;
 {| class="wikitable"
-|+ 按DATE分组的总销售量
+|+ 按DATE分组
 |-
 ! DATE !! TOTAL_SALES
 |-
