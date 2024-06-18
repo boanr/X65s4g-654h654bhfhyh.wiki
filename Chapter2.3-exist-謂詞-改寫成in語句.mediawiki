@@ -1,0 +1,18 @@
+intro:允許數據庫高效率的產生某些行。通常輸入是子查詢，並聯到外部查詢(不是必須)，與其他輸入子查詢不一樣的是，無論子查詢是否返回行，EXISTS都不會返回unknown，舉個例子:下面例子返回 來自西班牙(Spain)且生過訂單的消費者
+<source lang="sql">
+select customerid,companyname from customers as A 
+WHERE country='Spain'
+and exist (
+   select * from orders AS B WHERE A.custmerid=B.custmerid
+)
+</source>
+所以他會先執行 WHERE語句，先把country='Spain'抓出來，使用exist直接訪問orders表中的custmerid。<br>
+...........................
+如果改寫成IN 語句呢??
+...........................<br>
+<source lang="sql">
+select customerid,companyname from customers as A 
+WHERE country='Spain'
+and custmerid in (select custmerid  from orders)
+)
+</source>
