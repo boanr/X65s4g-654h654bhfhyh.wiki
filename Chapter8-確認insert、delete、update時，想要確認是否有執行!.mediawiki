@@ -1,0 +1,30 @@
+通常, 我們在做完 DML (Insert, Update, Delete) 之後,若要取得 "相同 Table 相同條件" 的資料值,
+就必須再執行 Select 語法,現在可透過 Returning 節省一次語法,
+-------------------------------------------------------------------------------------
+資料表名為tom_test，有欄位a -> number, amt -> number, code -> varchar2(100)
+<source lang="sql">
+   --定義變數
+   declare
+   v_amt  number;
+   v_code varchar2(100);
+   -- 新增 Data
+   insert into tom_test
+        values( 1, 100, 'aaa' );
+  
+   -- 取得剛新增的 Data
+   select code
+     into v_code
+     from tom_test
+    where aa = 1;
+</source>
+加入returning 子句
+<source lang="sql">
+   --定義變數
+   declare
+   v_amt  number;
+   v_code varchar2(100);
+   -- 新增 Data, 然後再取得資料
+   insert into tom_test
+        values( 1, 100, 'aaa' )
+     returning code into v_code;
+</source>
