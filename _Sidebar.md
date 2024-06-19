@@ -4,6 +4,7 @@
   * [connect-oracle-in-chatgpt](https://github.com/boanr/X08201/wiki/VBA-connect-oracle-in-chatgpt)
   * [VBA-connect-oracle-to-desktop-xlsx](https://github.com/boanr/X08201/wiki/VBA-connect-oracle-to-desktop-xlsx)
   * [vba 賦值方法就是 自己=自己加上1](https://github.com/boanr/X08201/wiki/vba-%E8%B3%A6%E5%80%BC%E6%96%B9%E6%B3%95%E5%B0%B1%E6%98%AF-%E8%87%AA%E5%B7%B1=%E8%87%AA%E5%B7%B1%E5%8A%A0%E4%B8%8A1)
+ * [VBA 給定OPNO，將STAGE_NAME填上去](https://github.com/boanr/X08201/wiki/VBA-%E7%B5%A6%E5%AE%9AOPNO%EF%BC%8C%E5%B0%87STAGE_NAME%E5%A1%AB%E4%B8%8A%E5%8E%BB)
 
 ## SQL
  * [CHAPTER 1 GROUP BY 不同資料格式的運作邏輯](https://github.com/boanr/X08201/wiki/CHAPTER-1-GROUP-BY-%E4%B8%8D%E5%90%8C%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F%E7%9A%84%E9%81%8B%E4%BD%9C%E9%82%8F%E8%BC%AF)
