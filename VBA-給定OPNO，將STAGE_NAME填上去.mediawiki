@@ -1,0 +1,43 @@
+<source lang="vb">
+Private Function OPNOSheetFinding(ByRef txt As String) As String
+      Sheets("OPNO").Select
+      Range("A1").Select
+           Cells.Find(What:=txt, After:=ActiveCell, LookIn:=xlFormulas2, LookAt _
+        :=xlPart, SearchOrder:=xlByRows, SearchDirection:=xlNext, MatchCase:= _
+        False, MatchByte:=False, SearchFormat:=False).Activate
+    '在VBE中，相對位址就用到一個字offset, 「歸零」的意思。
+    OPNOSheetFinding = ActiveCell.Offset(0, 0).Range("B1").Text
+End Function
+</source>
+<source lang="vb">
+Private Sub Sheet1Finding(ByVal txt As Integer)
+      
+      Dim thisFunctionCount As Integer
+      thisFuncionCount = 1
+      Do
+        Sheets("myway").Select
+             Range("A1").Select
+            Cells.Find(What:="OPNO", After:=ActiveCell, LookIn:=xlFormulas2, LookAt _
+        :=xlPart, SearchOrder:=xlByRows, SearchDirection:=xlNext, MatchCase:= _
+        False, MatchByte:=False, SearchFormat:=False).Activate
+        For col = 1 To thisFuncionCount - 1
+           Cells.FindNext(After:=ActiveCell).Activate
+        Next col
+        Dim lastRow As Long
+        lastRow = Cells(Rows.Count, ActiveCell.Column).End(xlUp).Row
+        Dim copyRange As Range
+        Dim result As String
+        Set copyRange = Range(ActiveCell.Offset(1, 0), Cells(lastRow, ActiveCell.Column))
+        ' 遍歷範圍內的每個單元格
+        Dim cell As Range
+        For Each cell In copyRange
+            ' 調用 OPNOSheetFinding 子程序並傳遞單元格的值
+            result = OPNOSheetFinding(cell.Value)
+            
+            ' 將結果放入相應單元格的左側一格
+            cell.Offset(0, -1).Value = result
+        Next cell
+        thisFuncionCount = thisFuncionCount + 1
+      Loop Until thisFuncionCount > txt
+End Sub
+</source>
