@@ -42,7 +42,7 @@ Set cn = Nothing
 End Sub 詳細步驟說明： 創建 UserForm 和控制項：
 打開 VBA 編輯器（ALT + F11）。 插入一個新的 UserForm（Insert -> UserForm）。 在工具箱中拖動兩個 ListBox 和一個 CommandButton 到 UserForm 上。 選擇第一個 ListBox，設置 Name 屬性為 ListBox1。 選擇第二個 ListBox，設置 Name 屬性為 ListBox2。 選擇 CommandButton，設置 Name 屬性為 CommandButton1，並將 Caption 屬性設置為你想要顯示的文本（例如“查詢”）。 編寫初始化代碼：
 在 UserForm 的代碼視窗中，編寫 UserForm_Initialize 副程式來填充 ListBox1。 編寫按鈕點擊事件代碼：
-在 UserForm 的代碼視窗中，編寫 CommandButton1_Click 副程式來連接資料庫、執行 SQL 查詢並填充 ListBox2。 注意事項： 請根據實際情況修改連接字串 (cn.Open "Provider=SQLOLEDB;Data Source=伺服器地址;Initial Catalog=資料庫名;User ID=用戶名;Password=密碼;")。 確保資料庫中存在與查詢相符的資料。 如果使用的是其他類型的資料庫（例如 Access），需要更改連接字串和 Provider。 這樣，當你在 ListBox1 中選擇 "a" 並點擊按鈕時，程式會連接到資料庫並將查詢結果填充到 ListBox2 中。 –---------------------------------------- 你可以擴展 UserForm 的功能，在 ListBox2 中選擇多個項目，並在點擊第二個按鈕後，將查詢結果顯示在 Excel 工作表上。下面是詳細的步驟和示例代碼：
+在 UserForm 的代碼視窗中，編寫 CommandButton1_Click 副程式來連接資料庫、執行 SQL 查詢並填充 ListBox2。 注意事項： 請根據實際情況修改連接字串 (cn.Open "Provider=SQLOLEDB;Data Source=伺服器地址;Initial Catalog=資料庫名;User ID=用戶名;Password=密碼;")。 確保資料庫中存在與查詢相符的資料。 如果使用的是其他類型的資料庫（例如 Access），需要更改連接字串和 Provider。 這樣，當你在 ListBox1 中選擇 "a" 並點擊按鈕時，程式會連接到資料庫並將查詢結果填充到 ListBox2 中。 –---------------------------------------- 你可以擴展 UserForm 的功能，在 ListBox2 中選擇多個項目，並在點擊第二個按鈕後，將查詢結果顯示在 Excel 工作表上。下麵是詳細的步驟和示例代碼：
 在 UserForm 上添加第二個按鈕：
 打開 UserForm 設計器，添加一個新的 CommandButton（命名為 CommandButton2），設置其 Caption 屬性為 "查詢並顯示"。 編寫第二個按鈕的點擊事件代碼：
 在 UserForm 的代碼視窗中，編寫 CommandButton2_Click 副程式來處理多項選擇並執行 SQL 查詢，然後將結果顯示在 Excel 工作表上。 以下是完整的代碼示例：
