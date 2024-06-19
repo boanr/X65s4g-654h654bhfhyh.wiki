@@ -1,0 +1,19 @@
+<source lang="vb">
+Private Sub ExampleSub(inputValue As Variant)
+Dim newValue As Variant
+' 檢查傳入的值是否為 NULL
+If IsNull(inputValue) Or Len(inputValue) = 0 Or Trim(inputValue) = "" Then
+    newValue = 0
+    MsgBox "C8763"
+' 如果是 NULL，則設置為 0
+Else:
+newValue = inputValue
+MsgBox Len(inputValue)
+' 否則保持原值
+End If
+' 在這裡可以繼續使用 newValue，進行其他操作
+Debug.Print "Original Value: " & inputValue
+Debug.Print "Converted Value: " & newValue
+End Sub
+
+</source>
