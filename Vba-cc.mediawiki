@@ -154,3 +154,55 @@ End Sub 詳細步驟說明： 創建 UserForm 和控制項：
 在 UserForm 的代碼視窗中，編寫 CommandButton1_Click 副程式來連接資料庫、執行 SQL 查詢並填充 ListBox2。 編寫第二個按鈕的點擊事件代碼：
 在 UserForm 的代碼視窗中，編寫 CommandButton2_Click 副程式來獲取 ListBox2 中選中的項、執行 SQL 查詢並將結果顯示在新的 Excel 工作表上。 注意事項： 請根據實際情況修改連接字串 (cn.Open "Provider=SQLOLEDB;Data Source=伺服器地址;Initial Catalog=資料庫名;User ID=用戶名;Password=密碼;")。 確保資料庫中存在與查詢相符的資料。 如果使用的是其他類型的資料庫（例如 Access），需要更改連接字串和 Provider。 在運行代碼之前，確保已經引用了 Microsoft ActiveX Data Objects Library（在 VBA 編輯器中，點擊 Tools -> References，然後選擇合適的 ADODB 庫版本）。
 
+
+
+
+
+
+Sub CreatePivotTable()
+    Dim ws As Worksheet
+    Dim foundCell As Range
+    Dim searchValue As String
+    Dim lastRow As Long
+    Dim copyRange As Range
+    Dim pivotSheet As Worksheet
+    Dim pivotTable As PivotTable
+    Dim pivotCache As PivotCache
+    Dim pivotRange As Range
+
+    ' Set the search value
+    searchValue = txt ' Replace 'txt' with your actual search value
+
+    ' Select the worksheet and find the value
+    Set ws = Sheets("OPNO")
+    ws.Select
+    ws.Range("A1").Select
+    
+    Set foundCell = ws.Cells.Find(What:=searchValue, After:=ActiveCell, LookIn:=xlFormulas, _
+                                  LookAt:=xlPart, SearchOrder:=xlByRows, SearchDirection:=xlNext, _
+                                  MatchCase:=False, MatchByte:=False, SearchFormat:=False)
+    
+    If Not foundCell Is Nothing Then
+        ' Define the range for the pivot table
+        lastRow = ws.Cells(ws.Rows.Count, foundCell.Column).End(xlUp).Row
+        Set copyRange = ws.Range(foundCell, ws.Cells(lastRow, foundCell.Column + 1))
+        
+        ' Create a new worksheet for the pivot table
+        Set pivotSheet = Sheets.Add
+        pivotSheet.Name = "PivotTableSheet"
+        
+        ' Define the pivot cache and create the pivot table
+        Set pivotCache = ThisWorkbook.PivotCaches.Create(xlDatabase, copyRange)
+        Set pivotTable = pivotCache.CreatePivotTable(TableDestination:=pivotSheet.Range("A1"), TableName:="MyPivotTable")
+        
+        ' Configure the pivot table (example configuration)
+        With pivotTable
+            .PivotFields("Field1").Orientation = xlRowField
+            .PivotFields("Field2").Orientation = xlColumnField
+            .AddDataField .PivotFields("Field3"), "Sum of Field3", xlSum
+        End With
+    Else
+        MsgBox "Value not found."
+    End If
+End Sub
+
