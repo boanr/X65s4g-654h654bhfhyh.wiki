@@ -1,0 +1,91 @@
+<source lang="vb">
+Sub piviotTable()
+'
+' piviotTable 巨集
+'
+
+'
+    Dim resultWs As Worksheet
+    Dim txt As Integer
+    Dim ws As Worksheet
+    Dim pivotWs As Worksheet
+    Dim lastRow As Long
+    Dim dataRange As Range
+    Dim pivotCache As pivotCache
+    Dim pivotTable As pivotTable
+    Dim currentRow As Long
+    Dim col As Integer
+    ' 設定工作表
+    Set ws = ThisWorkbook.Sheets("Sheet1") ' 根據實際工作表名稱調整
+    Set resultWs = ThisWorkbook.Sheets.Add ' 在新工作表中粘?樞紐分析表值
+    Set pivotWs = ThisWorkbook.Sheets.Add ' 在新工作表中創建樞紐分析表
+    txt = CInt(ws.Range("A1").value)
+    ' 設置初始的行位置
+    currentRow = 1
+    
+    Dim thisFuncionCount As Integer
+    thisFuncionCount = 1
+    Do
+        Sheets("Sheet1").Select
+        Range("A1").Select
+            Cells.Find(What:="STAGE_NAME", After:=ActiveCell, LookIn:=xlFormulas2, _
+        LookAt:=xlPart, SearchOrder:=xlByRows, SearchDirection:=xlNext, _
+        MatchCase:=False, MatchByte:=False, SearchFormat:=False).Activate
+        For col = 1 To thisFuncionCount - 1
+            Cells.FindNext(After:=ActiveCell).Activate
+        Next col
+        
+        lastRow = ws.Cells(Rows.Count, ActiveCell.Column).End(xlUp).Row
+        Set dataRange = ws.Range(ActiveCell.Offset(0, 0), ws.Cells(lastRow, ActiveCell.Column + 1))
+        
+        ' 創建樞紐分析表緩存
+        Set pivotCache = ThisWorkbook.PivotCaches.Create(xlDatabase, dataRange)
+        
+        
+        ' 創建樞紐分析表
+        Set pivotTable = pivotCache.CreatePivotTable(TableDestination:=pivotWs.Cells(1, currentRow), TableName:="PivotTable" & thisFuncionCount)
+        
+        ' 設置樞紐分析表欄位
+        With pivotTable
+            .PivotFields("STAGE_NAME").Orientation = xlRowField
+            
+            ' 添加數值欄位
+            With .PivotFields("QTY")
+                .Orientation = xlDataField
+                .Function = xlSum
+                .Position = 1
+            End With
+        End With
+        
+         ' 複製樞紐分析表值到結果工作表
+        pivotTable.TableRange2.Copy
+        resultWs.Cells(1, currentRow).PasteSpecial Paste:=xlPasteValues
+        Application.CutCopyMode = False
+        
+        ' 更新行位置以便放置下一個樞紐分析表
+        currentRow = pivotTable.TableRange2.Rows.Count + currentRow + 1
+        
+        ' 增加計數器
+        thisFuncionCount = thisFuncionCount + 1
+    Loop Until thisFuncionCount > txt
+    
+    ' 命名工作表
+    On Error Resume Next
+    pivotWs.Name = "PivotTableSheet"
+    resultWs.Name = "TotalReportSheet"
+    On Error GoTo 0
+    
+    MsgBox "樞紐分析表已成功創建！", vbInformation
+    '取代文字
+    Sheets("TotalReportSheet").Select
+        Range("A1").Select
+    Cells.Replace What:="列標籤", Replacement:="STAGE_NAME", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+    Cells.Replace What:="加總 - QTY", Replacement:="WIP", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+
+End Sub
+
+</source>
