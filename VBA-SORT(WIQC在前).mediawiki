@@ -1,0 +1,91 @@
+<source lang="vb">
+Sub SORT1()
+'
+' SORT1 巨集
+'
+'
+    Dim Resultws As Worksheet
+    Dim txt As Integer
+    Dim ws As Worksheet
+    Dim lastRow As Long
+    Dim dataRange As Range
+    Dim HeadRange As Range
+    Dim currentRow As Long
+    Dim col As Integer
+    ' 設定工作表
+    Set ws = ThisWorkbook.Sheets("SORT") ' 根據實際工作表名稱調整
+    Set Resultws = ThisWorkbook.Sheets.Add ' 在新工作表中粘?樞紐分析表值
+    txt = CInt(ws.Range("A1").value)
+    ' 設置初始的行位置
+    currentRow = 1
+    
+    Dim thisFuncionCount As Integer
+    thisFuncionCount = 1
+    Do
+        Sheets("SORT").Select
+        Range("A1").Select
+            Cells.Find(What:="STAGE_NAME", After:=ActiveCell, LookIn:=xlFormulas2, _
+        LookAt:=xlPart, SearchOrder:=xlByRows, SearchDirection:=xlNext, _
+        MatchCase:=False, MatchByte:=False, SearchFormat:=False).Activate
+        For col = 1 To thisFuncionCount - 1
+            Cells.FindNext(After:=ActiveCell).Activate
+        Next col
+        
+        lastRow = ws.Cells(Rows.Count, ActiveCell.Column).End(xlUp).Row
+        Set dataRange = ws.Range(ActiveCell.Offset(0, 0), ws.Cells(lastRow, ActiveCell.Column + 1))
+        Set HeadRange = ActiveCell.Offset(-1, 0)
+
+        '*/*-/*/*/-*/*-/
+        Application.CutCopyMode = False
+        ActiveSheet.ListObjects.Add(xlSrcRange, dataRange, , xlYes).Name = _
+            "表格" & CStr(thisFuncionCount)
+        Range("表格" & CStr(thisFuncionCount) & "[#All]").Select
+        ActiveSheet.ListObjects("表格" & CStr(thisFuncionCount)).TableStyle = "TableStyleLight2"
+        ActiveWorkbook.Worksheets("SORT").ListObjects("表格" & CStr(thisFuncionCount)).SORT.SortFields.Clear
+        ActiveWorkbook.Worksheets("SORT").ListObjects("表格" & CStr(thisFuncionCount)).SORT.SortFields.Add2 Key _
+            :=Range("表格" & CStr(thisFuncionCount) & "[STAGE_NAME]"), SortOn:=xlSortOnValues, Order:=xlAscending, _
+            customOrder:="STAGE_NAME,WIQC,O,INV,S*", DataOption:=xlSortNormal
+        With ActiveWorkbook.Worksheets("SORT").ListObjects("表格" & CStr(thisFuncionCount)).SORT
+            .Header = xlYes
+            .MatchCase = False
+            .Orientation = xlTopToBottom
+            .SortMethod = xlPinYin
+            .Apply
+        End With
+        '開貼
+        '%#$%^$&I^*
+        HeadRange.Select
+        Selection.copy
+        Resultws.Cells(3, thisFuncionCount * 2).PasteSpecial Paste:=xlPasteValues
+        Application.CutCopyMode = False ' 清除剪貼板內容
+        '%#$%^$&I^*
+        ' 假設要複製的表格名稱是 "Table1"
+        Set sourceTable = ws.ListObjects("表格" & CStr(thisFuncionCount))
+        ' 複製整個表格範圍到剪貼板
+        sourceTable.DataBodyRange.copy
+        
+        ' 在目標範圍粘貼數據
+        Resultws.Cells(5, thisFuncionCount * 2).PasteSpecial Paste:=xlPasteValues
+        Application.CutCopyMode = False ' 清除剪貼板內容
+        ' 複製整個表格開頭到剪貼板
+        sourceTable.HeaderRowRange.copy
+    
+    
+        ' 在目標範圍粘貼數據
+        Resultws.Cells(4, thisFuncionCount * 2).PasteSpecial Paste:=xlPasteValues
+        Application.CutCopyMode = False ' 清除剪貼板內容
+        '*/*-/*/*/-*/*-/
+        
+        
+        ' 增加計數器
+        thisFuncionCount = thisFuncionCount + 1
+    Loop Until thisFuncionCount > txt
+        ' 命名工作表
+    On Error Resume Next
+    Resultws.Name = "TotalReportSheet"
+    On Error GoTo 0
+
+    Selection.ClearFormats
+    Range("N17").Select
+End Sub
+</source>
