@@ -192,6 +192,44 @@ ORDER BY OPNO;
 * 當前行和後一行的值：我們使用 LEAD(QTY, 1, 0) 獲取後一行的 QTY 值，並且如果沒有後一行，則返回預設值 0。
 * 排序：我們按 OPNO 對結果集進行排序，以確保 LEAD() 函數按 OPNO 的循序存取後一行的值。
 -------------------------------------------------------------
-
-
+'''FIRST_VALUE()'''<br> 
+是一種視窗函數，它用於獲取分組內第一行的特定列的值。這個函數通常與 OVER 子句結合使用，以便在結果集中的每一行上執行聚合計算。
+<source lang="sql">
+FIRST_VALUE(expression) OVER (PARTITION BY partition_expression ORDER BY order_expression)
+</source>
+*  expression：要獲取第一個值的列或運算式。
+*  PARTITION BY 子句：可選項，將結果集劃分為不同的分區。
+*  ORDER BY 子句：指定在每個分區中行的排序順序。
+<source lang="sql">
+SELECT 
+    OPNO,
+    QTY,
+    STAGE_NAME,
+    FIRST_VALUE(QTY) OVER (PARTITION BY STAGE_NAME ORDER BY OPNO) AS first_qty
+FROM 
+    your_table
+ORDER BY OPNO;
+</source>
+{| class="wikitable"
+|-
+! OPNO !! QTY !! STAGE_NAME !! FIRST_QTY
+|-
+| 1 || 10 || A || 10
+|-
+| 2 || 20 || A || 10
+|-
+| 3 || 20 || B || 20
+|-
+| 4 || 30 || B || 20
+|-
+| 5 || 40 || C || 40
+|-
+| 6 || 40 || C || 40
+|-
+| 7 || 50 || C || 40
+|}
+解釋
+* 分組：我們使用 PARTITION BY STAGE_NAME 將結果集按 STAGE_NAME 分成不同的分組。
+* 排序：在每個分組內，我們按 OPNO 對行進行排序。
+* 第一個值：FIRST_VALUE(QTY) 返回每個分組內第一個 QTY 的值，並將其作為新列 first_qty 顯示在結果中。
 
