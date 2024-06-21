@@ -1,0 +1,89 @@
+JOIN 是用於將兩個或多個表中的行通過某些相關列的值連接起來的操作。它是 SQL 查詢中非常常見和重要的一部分，用於從多個表中獲取相關聯的資料。<br>
+'''使用情境'''<br>
+常見的使用情境包括：
+* 關聯相關資料：當需要從多個表中獲取相關聯的資料時，例如從訂單表中獲取訂單資訊和客戶資訊，就可以使用 JOIN 將訂單表和客戶表連接起來，以便獲取訂單和客戶的相關資訊。
+* 連接多個維度：在資料倉庫和資料分析中，經常需要連接多個維度表來進行混合和分析。例如，將銷售事實表連接到產品維度表、時間維度表和地理位置維度表，以便在分析中包含多個關鍵維度的資訊。
+* 子查詢的替代：有時候 JOIN 可以替代子查詢，通過連接來獲取更複雜的資料關係。
+
+'''常見的JOIN類型包括'''<br>
+* INNER JOIN：返回兩個表中匹配行的交集。只返回在連接條件上匹配的行。
+* LEFT JOIN (or LEFT OUTER JOIN)：返回左表中的所有行，以及右表中匹配的行。如果右表中沒有匹配的行，則返回 NULL 值。
+* RIGHT JOIN (or RIGHT OUTER JOIN)：返回右表中的所有行，以及左表中匹配的行。如果左表中沒有匹配的行，則返回 NULL 值。
+* FULL JOIN (or FULL OUTER JOIN)：返回左表和右表中的所有行。如果某行在左表中有匹配，則右表的對應行為 NULL，反之亦然。 <br>
+假設我們有以下兩個表：orders 和 customers。
+orders 表:
+{| class="wikitable"
+|-
+! order_id !! customer_id !! order_date !! amount
+|-
+| 1 || 101 || 2023-01-01 || 100
+|-
+| 2 || 102 || 2023-01-02 || 150
+|-
+| 3 || 101 || 2023-01-03 || 200
+|-
+| 4 || 103 || 2023-01-04 || 120
+|}
+customers 表:
+{| class="wikitable"
+|-
+! customer_id !! customer_name !! city
+|-
+| 101 || Alice || New York
+|-
+| 102 || Bob || Los Angeles
+|-
+| 104 || Charlie || Chicago
+|}
+<source lang="sql">
+SELECT o.order_id, o.order_date, o.amount, c.customer_name
+FROM orders o
+INNER JOIN customers c ON o.customer_id = c.customer_id;
+</source>
+'''INNER JOIN結果'''<br>
+{| class="wikitable"
+|-
+! order_id !! order_date !! amount !! customer_name
+|-
+| 1 || 2023-01-01 || 100 || Alice
+|-
+| 2 || 2023-01-02 || 150 || Bob
+|-
+| 3 || 2023-01-03 || 200 || Alice
+|}
+<source lang="sql">
+SELECT o.order_id, o.order_date, o.amount, c.customer_name
+FROM orders o
+LEFT JOIN customers c ON o.customer_id = c.customer_id;
+</source>
+'''LEFT JOIN結果'''<br>
+{| class="wikitable"
+|-
+! order_id !! order_date !! amount !! customer_name
+|-
+| 1 || 2023-01-01 || 100 || Alice
+|-
+| 2 || 2023-01-02 || 150 || Bob
+|-
+| 3 || 2023-01-03 || 200 || Alice
+|-
+| 4 || 2023-01-04 || 120 || -
+|}
+<source lang="sql">
+SELECT o.order_id, o.order_date, o.amount, c.customer_name
+FROM orders o
+LEFT JOIN customers c ON o.customer_id = c.customer_id;
+</source>
+'''RIGHT JOIN結果'''<br>
+{| class="wikitable"
+|-
+! order_id !! order_date !! amount !! customer_name
+|-
+| 1 || 2023-01-01 || 100 || Alice
+|-
+| 2 || 2023-01-02 || 150 || Bob
+|-
+| 3 || 2023-01-03 || 200 || Alice
+|-
+| - || - || - || Charlie
+|}
