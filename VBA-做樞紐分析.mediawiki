@@ -35,7 +35,7 @@ Sub piviotTable()
             Cells.FindNext(After:=ActiveCell).Activate
         Next col
         
-        lastRow = ws.Cells(Rows.Count, ActiveCell.Column).End(xlUp).Row
+        lastRow = ws.Cells(Rows.Count, ActiveCell.Column).End(xlDown).Row
         Set dataRange = ws.Range(ActiveCell.Offset(0, 0), ws.Cells(lastRow, ActiveCell.Column + 1))
         
         ' 創建樞紐分析表緩存
