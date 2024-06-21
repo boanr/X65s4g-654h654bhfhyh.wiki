@@ -26,7 +26,7 @@ Private Sub Sheet1Finding(ByVal txt As Integer)
            Cells.FindNext(After:=ActiveCell).Activate
         Next col
         Dim lastRow As Long
-        lastRow = Cells(Rows.Count, ActiveCell.Column).End(xlUp).Row
+        lastRow = Cells(Rows.Count, ActiveCell.Column).End(xlDown).Row
         Dim copyRange As Range
         Dim result As String
         Set copyRange = Range(ActiveCell.Offset(1, 0), Cells(lastRow, ActiveCell.Column))
