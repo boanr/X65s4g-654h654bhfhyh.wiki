@@ -9,3 +9,58 @@
 * LAST_VALUE()：返回窗口中的最后一个值。
 * SUM()、AVG()、MIN()、MAX() 等聚合函数：可以在窗口上使用，计算窗口中的总和、平均值、最小值和最大值等。
 ----------------------------------------------------------
+             假設我們有一個名為 your_table 的表，包含以下資料：
+{| class="wikitable"
+|-
+! OPNO !! QTY !! STAGE_NAME
+|-
+| 1 || 10 || A
+|-
+| 2 || 20 || A
+|-
+| 3 || 20 || B
+|-
+| 4 || 30 || B
+|-
+| 5 || 40 || C
+|-
+| 6 || 40 || C
+|-
+| 7 || 50 || C
+|}
+
+'''RANK()'''<br> 
+查詢使用
+<source lang="sql">
+SELECT 
+    OPNO,
+    QTY,
+    STAGE_NAME,
+    RANK() OVER (PARTITION BY STAGE_NAME ORDER BY QTY) AS rank
+FROM 
+    your_table
+ORDER BY STAGE_NAME, rank;
+</source>
+{| class="wikitable"
+|-
+! OPNO !! QTY !! STAGE_NAME !! RANK
+|-
+| 1 || 10 || A || 1
+|-
+| 2 || 20 || A || 2
+|-
+| 3 || 20 || B || 1
+|-
+| 4 || 30 || B || 2
+|-
+| 5 || 40 || C || 1
+|-
+| 6 || 40 || C || 1
+|-
+| 7 || 50 || C || 3
+|}
+解釋
+1.	分區：在 STAGE_NAME 相同的行中，形成一個分區。例如，所有 STAGE_NAME 為 "A" 的行是一個分區。
+2.	排序：在每個分區中，行按 QTY 排序。
+3.	排名：RANK() 為每個分區中的行分配一個排名。並列值會獲得相同的排名，並且跳過後續排名。例如，在 STAGE_NAME 為 "C" 的分區中，QTY 為 40 的兩行獲得相同的排名 1，接下來的 QTY 為 50 的行獲得排名 3（跳過了排名 2）。
+
