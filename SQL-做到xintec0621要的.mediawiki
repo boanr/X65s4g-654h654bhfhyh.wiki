@@ -1,3 +1,43 @@
+若PACK要放在最下面的話，請使用以下
+<source lang="SQL">
+WITH Aggregated AS (
+    SELECT 
+        STAGE_NAME,
+        SUM(QTY) AS TOTAL_QTY
+    FROM 
+        WIP
+    GROUP BY 
+        STAGE_NAME
+),
+Ranked AS (
+    SELECT 
+        t.OPNO,
+        t.STAGE_NAME,
+        a.TOTAL_QTY,
+        ROW_NUMBER() OVER (PARTITION BY t.STAGE_NAME ORDER BY t.OPNO) AS rn
+    FROM 
+        WIP t
+    JOIN 
+        Aggregated a
+    ON 
+        t.STAGE_NAME = a.STAGE_NAME
+)
+SELECT 
+	CASE
+	WHEN STAGE_NAME ='PACK'
+			THEN '9999-9999'
+			ELSE OPNO
+	END  AS OPNO,
+    STAGE_NAME,
+    TOTAL_QTY
+FROM 
+    Ranked
+WHERE 
+    rn = 1
+ORDER BY 
+    OPNO;
+</source>
+----------------------------------------
 <source lang="sql">
 WITH Aggregated AS (
     SELECT 
