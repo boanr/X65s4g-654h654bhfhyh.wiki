@@ -1,3 +1,4 @@
+* 這個副函數 OPNOSheetFinding將OPNO那欄的資料，與別張資料表"OPNO"去對值
 <source lang="vb">
 Private Function OPNOSheetFinding(ByRef txt As String) As String
       Sheets("OPNO").Select
@@ -9,6 +10,7 @@ Private Function OPNOSheetFinding(ByRef txt As String) As String
     OPNOSheetFinding = ActiveCell.Offset(0, 0).Range("B1").Text
 End Function
 </source>
+* 這個子程式 Sheet1Finding 給定要處理的數量，直到含有OPNO那欄的全部跑完為止
 <source lang="vb">
 Private Sub Sheet1Finding(ByVal txt As Integer)
       
