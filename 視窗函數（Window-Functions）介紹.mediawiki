@@ -103,10 +103,12 @@ ORDER BY QTY;
 -------------------------------------------------------------
 '''LAG()'''<br> 
 LAG() 是一種視窗函數，它允許你訪問當前行之前的某一行的值。這個函數非常有用，尤其是在需要比較當前行與前一行的值時。你可以指定偏移量和預設值，如果偏移量超出了視窗的邊界，則返回預設值。
+
 介紹一下語法結構
 <source lang="sql">
 LAG(value_expression, offset, default) OVER 
 (PARTITION BY column_name ORDER BY column_name)
+
 </source>
 * value_expression：你想要獲取的列。
 * offset：相對於當前行的偏移量，默認為1。
@@ -151,12 +153,12 @@ ORDER BY OPNO;
 -------------------------------------------------------------
 '''LEAD()'''<br> 
 是一種視窗函數，它允許你訪問當前行之後的某一行的值。與 LAG() 相反，LEAD() 獲取的是當前行之後的值。你可以指定偏移量和預設值，如果偏移量超出了視窗的邊界，則返回預設值。
-================================================
+
 介紹一下語法結構~~~~
 <source lang="sql">
 LEAD(value_expression, offset, default) OVER 
 (PARTITION BY column_name ORDER BY column_name)
-================================================
+
 </source>
 *  value_expression：你想要獲取的列。
 *  offset：相對於當前行的偏移量，默認為1。
@@ -197,12 +199,12 @@ ORDER BY OPNO;
 -------------------------------------------------------------
 '''FIRST_VALUE()'''<br> 
 是一種視窗函數，它用於獲取分組內第一行的特定列的值。這個函數通常與 OVER 子句結合使用，以便在結果集中的每一行上執行聚合計算。
-================================================
+
 介紹一下語法結構~~~
 <source lang="sql">
 FIRST_VALUE(expression) OVER 
 (PARTITION BY partition_expression ORDER BY order_expression)
-================================================
+
 </source>
 *  expression：要獲取第一個值的列或運算式。
 *  PARTITION BY 子句：可選項，將結果集劃分為不同的分區。
