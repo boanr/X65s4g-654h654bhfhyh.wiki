@@ -63,4 +63,39 @@ ORDER BY STAGE_NAME, rank;
 1.	分區：在 STAGE_NAME 相同的行中，形成一個分區。例如，所有 STAGE_NAME 為 "A" 的行是一個分區。
 2.	排序：在每個分區中，行按 QTY 排序。
 3.	排名：RANK() 為每個分區中的行分配一個排名。並列值會獲得相同的排名，並且跳過後續排名。例如，在 STAGE_NAME 為 "C" 的分區中，QTY 為 40 的兩行獲得相同的排名 1，接下來的 QTY 為 50 的行獲得排名 3（跳過了排名 2）。
-
+'''NTILE()'''<br> 
+查詢使用
+<source lang="sql">
+SELECT 
+    OPNO,
+    QTY,
+    STAGE_NAME,
+    NTILE(3) OVER (ORDER BY QTY) AS bucket
+FROM 
+    your_table
+ORDER BY QTY;
+</source>
+{| class="wikitable"
+|-
+! OPNO !! QTY !! STAGE_NAME !! BUCKET
+|-
+| 1 || 10 || A || 1
+|-
+| 2 || 20 || A || 1
+|-
+| 3 || 20 || B || 2
+|-
+| 4 || 30 || B || 2
+|-
+| 5 || 40 || C || 3
+|-
+| 6 || 40 || C || 3
+|-
+| 7 || 50 || C || 3
+|}
+解释
+* 分桶：在这里，我们将结果集分成3个桶。
+* 排序：行按 QTY 排序后，NTILE(3) 将行分配到3个桶中。
+** 第一个桶包括 QTY 为10和20的前两行。
+** 第二个桶包括 QTY 为20和30的两行。
+** 第三个桶包括 QTY 为40和50的三行。
