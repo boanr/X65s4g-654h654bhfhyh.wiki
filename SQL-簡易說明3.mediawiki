@@ -1,0 +1,84 @@
+=== Common Table Expressions (CTE) ===
+
+在 SQL 中，Common Table Expressions (CTE) 是一種臨時結果集，可以在一個複雜的查詢中定義，並且能夠被多次引用。
+
+==== 語法 ====
+
+<pre>
+WITH cte_name AS (
+    -- CTE 查詢定義
+    SELECT column1, column2, ...
+    FROM table_name
+    WHERE condition
+    ...
+)
+SELECT column1, column2, ...
+FROM cte_name
+WHERE condition;
+</pre>
+
+- `cte_name`: CTE 的名稱，用來引用這個臨時結果集。
+- CTE 查詢定義: 定義在 WITH 子句中的查詢，可以使用 SELECT、INSERT、UPDATE 或 DELETE 來建立。
+
+==== 範例 ====
+
+假設有一個表格 `Employees` 包含 `EmployeeID`、`EmployeeName`、`DepartmentID` 等欄位，我們想使用 CTE 找出每個部門的員工數量：
+
+{| class="wikitable"
+|+ Employees 表格
+|-
+! EmployeeID
+! EmployeeName
+! DepartmentID
+|-
+| 1
+| Alice
+| 101
+|-
+| 2
+| Bob
+| 102
+|-
+| 3
+| Charlie
+| 101
+|-
+| 4
+| David
+| 103
+|-
+| 5
+| Eve
+| 102
+|}
+
+'''SQL 查詢：'''
+
+<pre>
+WITH DepartmentEmployeeCount AS (
+    SELECT DepartmentID, COUNT(EmployeeID) AS NumEmployees
+    FROM Employees
+    GROUP BY DepartmentID
+)
+SELECT DepartmentID, NumEmployees
+FROM DepartmentEmployeeCount
+ORDER BY DepartmentID;
+</pre>
+
+'''生成的結果：'''
+
+{| class="wikitable"
+|+ 部門員工數量
+|-
+! DepartmentID
+! NumEmployees
+|-
+| 101
+| 2
+|-
+| 102
+| 2
+|-
+| 103
+| 1
+|}
