@@ -1,0 +1,122 @@
+== 常用於整理報表的 VBA 函數 ==
+
+=== 檢查和處理報表資料 ===
+
+==== 檢查變數類型 ====
+'''Function: vtypeTesting'''
+* 說明：使用 `VarType` 函數檢查變數的類型，特別是在處理從系統匯出的報表資料時很有用。
+* 用法：
+  <code>
+  Private Function vtypeTesting(txt As Variant)
+      Select Case VarType(txt)
+          Case vbEmpty
+              MsgBox "The cell is empty"
+          Case vbString
+              MsgBox "The cell contains a string"
+          Case vbInteger, vbLong, vbSingle, vbDouble
+              MsgBox "The cell contains a number"
+          Case Else
+              MsgBox "The cell contains a different type"
+      End Select
+  End Function
+  </code>
+
+==== 判斷和處理空值 ====
+'''Function: IsEmptyValue'''
+* 說明：檢查單元格是否為空值。
+* 用法：
+  <code>
+  Function IsEmptyValue(cell As Range) As Boolean
+      IsEmptyValue = IsEmpty(cell.Value)
+  End Function
+  </code>
+
+==== 清除空白字符 ====
+'''Function: TrimAllCells'''
+* 說明：移除單元格中的所有空白字符（前後和內部）。
+* 用法：
+  <code>
+  Sub TrimAllCells()
+      Dim cell As Range
+      For Each cell In ActiveSheet.UsedRange
+          If VarType(cell.Value) = vbString Then
+              cell.Value = Trim(cell.Value)
+          End If
+      Next cell
+  End Sub
+  </code>
+
+=== 數據處理與分析 ===
+
+==== 計算總和 ====
+'''Function: CalculateSum'''
+* 說明：計算指定範圍的總和。
+* 用法：
+  <code>
+  Function CalculateSum(rng As Range) As Double
+      Dim cell As Range
+      Dim total As Double
+      total = 0
+      For Each cell In rng
+          If IsNumeric(cell.Value) Then
+              total = total + cell.Value
+          End If
+      Next cell
+      CalculateSum = total
+  End Function
+  </code>
+
+==== 查找和替換 ====
+'''Sub: FindAndReplace'''
+* 說明：在整個工作表中查找並替換指定的文本。
+* 用法：
+  <code>
+  Sub FindAndReplace(findText As String, replaceText As String)
+      Cells.Replace What:=findText, Replacement:=replaceText, LookAt:=xlWhole, _
+          SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+          ReplaceFormat:=False
+  End Sub
+  </code>
+
+=== 格式處理 ===
+
+==== 設置日期格式 ====
+'''Sub: SetDateFormat'''
+* 說明：將指定範圍的日期格式設置為特定的日期格式。
+* 用法：
+  <code>
+  Sub SetDateFormat(rng As Range)
+      rng.NumberFormat = "yyyy-mm-dd"
+  End Sub
+  </code>
+
+==== 自動調整列寬 ====
+'''Sub: AutoFitColumns'''
+* 說明：自動調整指定範圍中的所有列的寬度。
+* 用法：
+  <code>
+  Sub AutoFitColumns(rng As Range)
+      rng.Columns.AutoFit
+  End Sub
+  </code>
+
+=== 示例 ===
+
+'''示例 1: 使用 CalculateSum 計算總和'''
+<code>
+Sub CalculateSumExample()
+    Dim rng As Range
+    Set rng = Range("A1:A10")
+    Dim total As Double
+    total = CalculateSum(rng)
+    MsgBox "總和為：" & total
+End Sub
+</code>
+
+'''示例 2: 使用 FindAndReplace 查找和替換'''
+<code>
+Sub FindAndReplaceExample()
+    FindAndReplace "OldText", "NewText"
+End Sub
+</code>
+
