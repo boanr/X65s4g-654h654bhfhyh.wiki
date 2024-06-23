@@ -92,4 +92,3 @@ Sub SelectCaseExample()
 End Sub
 </code>
 
-這些筆記包括了 VBA 中循環 (`LOOP`)、條件判斷 (`IF`) 和選擇 (`CASE`) 的基本介紹、語法和示例，適合用於 MediaWiki 格式的文檔。
