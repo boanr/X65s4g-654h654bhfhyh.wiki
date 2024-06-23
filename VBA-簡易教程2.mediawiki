@@ -1,0 +1,74 @@
+== ByRef 和 ByVal ==
+=== ByRef ===
+* '''ByRef'''
+  * 說明：在調用函數或子程序時，使用 `ByRef` 通常將實參（即傳入的變數）的地址傳遞給形參（函數或子程序定義中的參數），這樣在函數或子程序中對形參的更改會影響到實參本身。
+  * 用法：
+    <code>
+    Sub Example(ByRef x As Integer)
+        x = x + 1
+    End Sub
+    </code>
+  * 注意：使用 `ByRef` 可以實現對同一變數的雙向通信，即函數或子程序內部對形參的修改會影響到外部實參的值。
+
+=== ByVal ===
+* '''ByVal'''
+  * 說明：在調用函數或子程序時，使用 `ByVal` 將實參的值複製一份給形參，這樣在函數或子程序中對形參的更改不會影響到實參本身。
+  * 用法：
+    <code>
+    Sub Example(ByVal x As Integer)
+        x = x + 1
+    End Sub
+    </code>
+  * 注意：使用 `ByVal` 傳遞的是實參的值的副本，函數或子程序內部對形參的修改不會影響到外部實參的值。
+
+=== 返回單個變數 ===
+* '''單個變數的返回'''
+  * 說明：函數可以使用 `ByRef` 或 `ByVal` 返回單個變數的值。
+  * 示例：
+    <code>
+    Function IncrementByRef(ByRef x As Integer) As Integer
+        x = x + 1
+        IncrementByRef = x
+    End Function
+    
+    Function IncrementByVal(ByVal x As Integer) As Integer
+        IncrementByVal = x + 1
+    End Function
+    </code>
+
+=== 返回多個變數 ===
+* '''多個變數的返回'''
+  * 說明：有些語言支持函數返回多個值，通常使用結構（struct）、數組（array）或者元組（tuple）等來實現。
+  * 示例：
+    * 使用結構（struct）：
+      <code>
+      Structure Point
+          Public X As Integer
+          Public Y As Integer
+      End Structure
+      
+      Function GetPoint() As Point
+          Dim p As Point
+          p.X = 10
+          p.Y = 20
+          GetPoint = p
+      End Function
+      </code>
+    * 使用數組（array）：
+      <code>
+      Function GetNumbers() As Integer()
+          Dim nums(1 To 3) As Integer
+          nums(1) = 1
+          nums(2) = 2
+          nums(3) = 3
+          GetNumbers = nums
+      End Function
+      </code>
+    * 使用元組（tuple）（Python 等支持）：
+      <code>
+      Function GetTuple() As (Integer, Integer)
+          GetTuple = (10, 20)
+      End Function
+      </code>
+
+這些筆記包括了 `ByRef` 和 `ByVal` 在一般程式語言中的基本介紹、語法和示例，涵蓋了單個變數返回和多個變數返回的情況，適合用於 MediaWiki 格式的文檔。
