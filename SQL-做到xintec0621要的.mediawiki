@@ -1,3 +1,5 @@
+除非同時指定了 TOP、OFFSET 或 FOR XML，否則 ORDER BY 子句在檢視表、內嵌函數、衍生資料表、子查詢及通用資料表運算式中均為無效。(order by 只能最後一關!!)
+----------------------
 若PACK要放在最下面的話，請使用以下
 <source lang="SQL">
 WITH Aggregated AS (
