@@ -1,0 +1,95 @@
+== VBA 中的循環、條件判斷和選擇 ==
+=== 循環 (LOOP) ===
+* '''Do...Loop'''
+  * 說明：執行一段代碼直到滿足指定條件。
+  * 用法：
+    <code>
+    Do While condition
+        ' 代碼塊
+    Loop
+    </code>
+
+* '''For...Next'''
+  * 說明：按指定次數執行一段代碼。
+  * 用法：
+    <code>
+    For i = 1 To 10
+        ' 代碼塊
+    Next i
+    </code>
+
+* '''For Each...Next'''
+  * 說明：對集合中的每個元素執行一段代碼。
+  * 用法：
+    <code>
+    For Each item In collection
+        ' 代碼塊
+    Next item
+    </code>
+
+=== 條件判斷 (IF) ===
+* '''If...Then...Else'''
+  * 說明：根據條件執行不同的代碼塊。
+  * 用法：
+    <code>
+    If condition Then
+        ' 當條件為真時執行的代碼塊
+    Else
+        ' 當條件為假時執行的代碼塊
+    End If
+    </code>
+
+* '''Select Case'''
+  * 說明：根據表達式的值執行不同的代碼塊。
+  * 用法：
+    <code>
+    Select Case expression
+        Case value1
+            ' 表達式等於 value1 時執行的代碼塊
+        Case value2
+            ' 表達式等於 value2 時執行的代碼塊
+        Case Else
+            ' 表達式不等於任何已列出的值時執行的代碼塊
+    End Select
+    </code>
+
+=== 示例 ===
+'''示例 1: For 循環'''
+<code>
+Sub LoopExample()
+    For i = 1 To 5
+        MsgBox "Iteration " & i
+    Next i
+End Sub
+</code>
+
+'''示例 2: If 條件判斷'''
+<code>
+Sub IfExample()
+    Dim x As Integer
+    x = 10
+    If x > 5 Then
+        MsgBox "x 大於 5"
+    Else
+        MsgBox "x 不大於 5"
+    End If
+End Sub
+</code>
+
+'''示例 3: Select Case 選擇'''
+<code>
+Sub SelectCaseExample()
+    Dim fruit As String
+    fruit = "Apple"
+    Select Case fruit
+        Case "Apple"
+            MsgBox "這是蘋果"
+        Case "Orange"
+            MsgBox "這是橙子"
+        Case Else
+            MsgBox "未知水果"
+    End Select
+End Sub
+</code>
+
+這些筆記包括了 VBA 中循環 (`LOOP`)、條件判斷 (`IF`) 和選擇 (`CASE`) 的基本介紹、語法和示例，適合用於 MediaWiki 格式的文檔。
