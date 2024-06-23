@@ -239,86 +239,86 @@ End Sub
 </code>
 
 == Range 對象常用屬性 ==
-
-=== Value ===
+=== 常用屬性 ===
+* '''value'''
 * '''描述''': 返回或設置範圍內的值。
 * '''用法''': <code>Range("A1").Value = "Hello"</code>
 
-=== Address ===
+* '''Address'''
 * '''描述''': 返回範圍的地址。
 * '''用法''': <code>Range("A1:C3").Address</code>
 
-=== Font ===
+* '''Font'''
 * '''描述''': 返回字體對象，可以設置字體屬性（如粗體、字體大小等）。
 * '''用法''': <code>Range("A1").Font.Bold = True</code>
 
-=== Interior ===
+* '''Interior'''
 * '''描述''': 返回範圍的內部對象，用於設置範圍的內部屬性（如背景色）。
 * '''用法''': <code>Range("A1").Interior.Color = RGB(255, 0, 0)</code>
 
-=== NumberFormat ===
+* '''NumberFormat '''
 * '''描述''': 返回或設置範圍的數字格式。
 * '''用法''': <code>Range("A1").NumberFormat = "0.00"</code>
 
-=== Rows ===
+* '''Rows'''
 * '''描述''': 返回範圍內的所有行的集合。
 * '''用法''': <code>Range("A1:C3").Rows.Count</code>
 
-=== Columns ===
+* '''Columns'''
 * '''描述''': 返回範圍內的所有列的集合。
 * '''用法''': <code>Range("A1:C3").Columns.Count</code>
 
-=== Formula ===
+* '''Formula '''
 * '''描述''': 返回或設置範圍內的公式。
 * '''用法''': <code>Range("A1").Formula = "=SUM(B1:B10)"</code>
 
-=== Cells ===
+* '''Cells'''
 * '''描述''': 返回範圍內的所有儲存格的集合。
 * '''用法''': <code>Range("A1:C3").Cells(1, 1).Value</code>
 
-=== EntireRow ===
+* '''EntireRow'''
 * '''描述''': 返回包含整個範圍的行。
 * '''用法''': <code>Range("A1").EntireRow.Delete</code>
 
-=== EntireColumn ===
+* '''EntireColumn'''
 * '''描述''': 返回包含整個範圍的列。
 * '''用法''': <code>Range("A1").EntireColumn.Delete</code>
 
 == Range 對象常用方法 ==
 
-=== Select ===
+* '''Select'''
 * '''描述''': 選擇範圍。
 * '''用法''': <code>Range("A1:C3").Select</code>
 
-=== Copy ===
+* '''Copy '''
 * '''描述''': 複製範圍。
 * '''用法''': <code>Range("A1:C3").Copy Destination:=Range("D1")</code>
 
-=== Clear ===
+* '''Clear'''
 * '''描述''': 清除範圍內的所有內容和格式。
 * '''用法''': <code>Range("A1:C3").Clear</code>
 
-=== Delete ===
+* '''Delete'''
 * '''描述''': 刪除範圍。
 * '''用法''': <code>Range("A1").Delete</code>
 
-=== PasteSpecial ===
+* '''PasteSpecial '''
 * '''描述''': 將剪貼板內容粘貼到範圍，並應用特殊選項。
 * '''用法''': <code>Range("A1").PasteSpecial Paste:=xlPasteValues</code>
 
-=== Find ===
+* '''Find'''
 * '''描述''': 在範圍內查找指定的值。
 * '''用法''': <code>Range("A1:C10").Find(What:="Hello")</code>
 
-=== Sort ===
+* '''Sort '''
 * '''描述''': 對範圍進行排序。
 * '''用法''': <code>Range("A1:C10").Sort Key1:=Range("A1"), Order1:=xlAscending</code>
 
-=== Autofill ===
+* '''AutoFill '''
 * '''描述''': 對範圍進行自動填充。
 * '''用法''': <code>Range("A1").AutoFill Destination:=Range("A1:A10")</code>
 
-=== Resize ===
+* '''Resize '''
 * '''描述''': 返回按指定行數和列數調整大小的範圍。
 * '''
 == Chart 對象 ==
