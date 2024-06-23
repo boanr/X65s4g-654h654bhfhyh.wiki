@@ -49,6 +49,7 @@
         product = a * b
     End Sub
     </code>
+
   * 主程式使用返回值：
     <code>
     Sub Main()
