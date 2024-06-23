@@ -123,6 +123,7 @@ End Sub
 '''Function: ReplaceEmptyWithZero'''
 * 說明：將指定範圍內的空值替換為數字0。
 * 用法：
+
   <code>
   Function ReplaceEmptyWithZero(rng As Range)
       Dim cell As Range
