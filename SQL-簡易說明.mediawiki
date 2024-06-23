@@ -5,16 +5,16 @@
 ==== 語法 ====
 
 <pre>
-SELECT &lt;非樞紐列&gt;,
+SELECT <非樞紐列>,
     [PIVOT 列的值1], [PIVOT 列的值2], ... [PIVOT 列的值N]
 FROM
-    (SELECT &lt;非樞紐列&gt;, &lt;樞紐列&gt;, &lt;聚合函數&gt;(&lt;聚合欄位&gt;) AS &lt;別名&gt;
-     FROM &lt;表名&gt;
-     GROUP BY &lt;非樞紐列&gt;, &lt;樞紐列&gt;) AS pivoted_table
+    (SELECT <非樞紐列>, <樞紐列>, <聚合函數>(<聚合欄位>) AS <別名>
+     FROM <表名>
+     GROUP BY <非樞紐列>, <樞紐列>) AS pivoted_table
 PIVOT
 (
-    &lt;聚合函數&gt;(&lt;別名&gt;)
-    FOR &lt;樞紐列&gt; IN ([PIVOT 列的值1], [PIVOT 列的值2], ... [PIVOT 列的值N])
+    <聚合函數>(<別名>)
+    FOR <樞紐列> IN ([PIVOT 列的值1], [PIVOT 列的值2], ... [PIVOT 列的值N])
 ) AS pivot_table;
 </pre>
 <非樞紐列>: 不受 PIVOT 影響的其他列。
