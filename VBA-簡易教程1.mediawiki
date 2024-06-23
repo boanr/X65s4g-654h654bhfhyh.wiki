@@ -91,4 +91,49 @@ Sub SelectCaseExample()
     End Select
 End Sub
 </code>
+== VBA 中的 Set 和 Call 等關鍵詞 ==
+=== Set 關鍵詞 ===
+* '''Set'''
+  * 說明：在 VBA 中，用於將物件變數設置為對象的參考。
+  * 用法：
+    <code>
+    Dim obj As Object
+    Set obj = Worksheets("Sheet1")
+    </code>
+  * 注意：只能用於設置物件變數。
+
+=== Call 關鍵詞 ===
+* '''Call'''
+  * 說明：在 VBA 中，用於調用子程序或函數。
+  * 用法：
+    <code>
+    Call SubProcedure(arg1, arg2)
+    </code>
+  * 注意：在 VBA 中，`Call` 是可選的，你可以直接調用子程序或函數，如下所示：
+    <code>
+    SubProcedure arg1, arg2
+    </code>
+
+=== 示例 ===
+'''示例 1: 使用 Set 設置工作表對象'''
+<code>
+Sub SetExample()
+    Dim ws As Worksheet
+    Set ws = Worksheets("Sheet1")
+    MsgBox "工作表名稱：" & ws.Name
+End Sub
+</code>
+
+'''示例 2: 使用 Call 調用子程序'''
+<code>
+Sub CallExample()
+    Call DisplayMessage("Hello, World!")
+End Sub
+
+Sub DisplayMessage(msg As String)
+    MsgBox msg
+End Sub
+</code>
+
+這些筆記包括了 VBA 中 `Set` 和 `Call` 的基本介紹、語法和示例，適合用於 MediaWiki 格式的文檔。
 
