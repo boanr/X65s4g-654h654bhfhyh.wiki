@@ -1,18 +1,30 @@
-<html>
-<body>
-<!--StartFragment--><p>=== PIVOT 運算子 ===</p><p>在 SQL 中，PIVOT 運算子用於將行轉換為列，這對於聚合和樞紐分析非常有用。通常搭配聚合函數（如 SUM、COUNT、AVG）使用，用來生成樞紐表格。</p><p>==== 語法 ====</p>&lt;pre&gt;
-SELECT &amp;lt;非樞紐列&amp;gt;,
+=== PIVOT 運算子 ===
+
+在 SQL 中，PIVOT 運算子用於將行轉換為列，這對於聚合和樞紐分析非常有用。通常搭配聚合函數（如 SUM、COUNT、AVG）使用，用來生成樞紐表格。
+
+==== 語法 ====
+
+<pre>
+SELECT &lt;非樞紐列&gt;,
     [PIVOT 列的值1], [PIVOT 列的值2], ... [PIVOT 列的值N]
 FROM
-    (SELECT &amp;lt;非樞紐列&amp;gt;, &amp;lt;樞紐列&amp;gt;, &amp;lt;聚合函數&amp;gt;(&amp;lt;聚合欄位&amp;gt;) AS &amp;lt;別名&amp;gt;
-     FROM &amp;lt;表名&amp;gt;
-     GROUP BY &amp;lt;非樞紐列&amp;gt;, &amp;lt;樞紐列&amp;gt;) AS pivoted_table
+    (SELECT &lt;非樞紐列&gt;, &lt;樞紐列&gt;, &lt;聚合函數&gt;(&lt;聚合欄位&gt;) AS &lt;別名&gt;
+     FROM &lt;表名&gt;
+     GROUP BY &lt;非樞紐列&gt;, &lt;樞紐列&gt;) AS pivoted_table
 PIVOT
 (
-    &amp;lt;聚合函數&amp;gt;(&amp;lt;別名&amp;gt;)
-    FOR &amp;lt;樞紐列&amp;gt; IN ([PIVOT 列的值1], [PIVOT 列的值2], ... [PIVOT 列的值N])
+    &lt;聚合函數&gt;(&lt;別名&gt;)
+    FOR &lt;樞紐列&gt; IN ([PIVOT 列的值1], [PIVOT 列的值2], ... [PIVOT 列的值N])
 ) AS pivot_table;
-&lt;/pre&gt;<ul><li>&lt;非樞紐列&gt;: 不受 PIVOT 影響的其他列。</li><li>&lt;樞紐列&gt;: 用來轉換為列的原始列。</li><li>&lt;聚合函數&gt;: 在轉換後的每個樞紐列值上應用的聚合函數，如 SUM、COUNT、AVG 等。</li></ul><p>==== 範例 ====</p><p>假設有一個表格 <code>Sales</code> 包含 <code>Year</code>、<code>Quarter</code>、<code>Amount</code> 等欄位，我們想按年份將每個季度的銷售金額進行樞紐分析：</p>&lt;pre&gt;
+</pre>
+<非樞紐列>: 不受 PIVOT 影響的其他列。
+<樞紐列>: 用來轉換為列的原始列。
+<聚合函數>: 在轉換後的每個樞紐列值上應用的聚合函數，如 SUM、COUNT、AVG 等。
+==== 範例 ====
+
+假設有一個表格 Sales 包含 Year、Quarter、Amount 等欄位，我們想按年份將每個季度的銷售金額進行樞紐分析：
+
+<pre>
 {| class="wikitable"
 |+ Sales 表格
 |-
@@ -37,7 +49,7 @@ PIVOT
 
 '''SQL 查詢：'''
 
-&lt;pre&gt;
+<pre>
 SELECT Year, [Q1], [Q2], [Q3], [Q4]
 FROM
 (
@@ -49,16 +61,18 @@ PIVOT
     SUM(Amount)
     FOR Quarter IN ([Q1], [Q2], [Q3], [Q4])
 ) AS PivotTable;
-&lt;/pre&gt;<p>'''生成的樞紐表格：'''</p><p>{| class="wikitable"</p>
+</pre>
+'''生成的樞紐表格：'''
+
+{| class="wikitable"
+
 + 樞紐表格結果
---
 ! Year !! Q1 !! Q2 !! Q3 !! Q4
 -
 2023
 -
 2024
 }
+這樣，每一年的銷售金額按季度被轉換成相應的列，方便進行比較和分析。
 
-<p>這樣，每一年的銷售金額按季度被轉換成相應的列，方便進行比較和分析。</p><p>這就是使用 PIVOT 運算子進行樞紐分析的基本語法和示例。希望這些筆記能幫助你理解和記錄相關的 SQL 操作。</p><!--EndFragment-->
-</body>
-</html>
+這就是使用 PIVOT 運算子進行樞紐分析的基本語法和示例。希望這些筆記能幫助你理解和記錄相關的 SQL 操作。
