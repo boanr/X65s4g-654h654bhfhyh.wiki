@@ -85,7 +85,7 @@ Sub SelectCaseExample()
         Case "Apple"
             MsgBox "這是蘋果"
         Case "Orange"
-            MsgBox "這是橙子"
+            MsgBox "這是老橙"
         Case Else
             MsgBox "未知水果"
     End Select
