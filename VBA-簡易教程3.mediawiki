@@ -119,4 +119,30 @@ Sub FindAndReplaceExample()
     FindAndReplace "OldText", "NewText"
 End Sub
 </code>
+== 將範圍內空值補上0的 VBA 函數 ==
+'''Function: ReplaceEmptyWithZero'''
+* 說明：將指定範圍內的空值替換為數字0。
+* 用法：
+  <code>
+  Function ReplaceEmptyWithZero(rng As Range)
+      Dim cell As Range
+      For Each cell In rng
+          If IsEmpty(cell.Value) Then
+              cell.Value = 0
+          End If
+      Next cell
+  End Function
+  </code>
+* 注意：這個函數適用於將範圍內的每個空單元格（即不包含任何值的單元格）替換為數字0。
+
+=== 示例 ===
+'''示例: 使用 ReplaceEmptyWithZero 函數'''
+<code>
+Sub ReplaceEmptyExample()
+    Dim rng As Range
+    Set rng = Range("A1:B10")  ' 可根據需要修改範圍
+    ReplaceEmptyWithZero rng
+    MsgBox "已將空值替換為0完成。"
+End Sub
+</code>
 
