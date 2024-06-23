@@ -1,0 +1,490 @@
+VBA講求先宣告後處理的部分，而在宣告 除了變數型態外，最重要的是對象。 【講幾個常用的!】
+== Application 對象 ==
+
+=== 常用屬性 ===
+* '''ActiveCell'''
+  * 說明：返回當前活動儲存格的 Range 對象。
+  * 用法：<code>Set cell = Application.ActiveCell</code>
+
+* '''ActiveSheet'''
+  * 說明：返回當前活動工作表的 Worksheet 對象。
+  * 用法：<code>Set sheet = Application.ActiveSheet</code>
+
+* '''ActiveWorkbook'''
+  * 說明：返回當前活動工作簿的 Workbook 對象。
+  * 用法：<code>Set wb = Application.ActiveWorkbook</code>
+
+* '''Calculation'''
+  * 說明：設置或返回計算模式（如自動計算或手動計算）。
+  * 用法：<code>Application.Calculation = xlCalculationManual</code>
+
+* '''CutCopyMode'''
+  * 說明：確定是否啟用剪切或複製模式。
+  * 用法：<code>Application.CutCopyMode = False</code>
+
+* '''DisplayAlerts'''
+  * 說明：控制是否顯示警告對話框。
+  * 用法：<code>Application.DisplayAlerts = False</code>
+
+* '''ScreenUpdating'''
+  * 說明：控制是否更新螢幕顯示，常用於提高宏的執行速度。
+  * 用法：<code>Application.ScreenUpdating = False</code>
+
+=== 常用方法 ===
+* '''Calculate'''
+  * 說明：計算所有打開的工作簿中的所有工作表。
+  * 用法：<code>Application.Calculate</code>
+
+* '''Quit'''
+  * 說明：退出 Excel 應用程序。
+  * 用法：<code>Application.Quit</code>
+
+* '''Run'''
+  * 說明：運行一個已命名的宏。
+  * 用法：<code>Application.Run "MyMacro"</code>
+
+* '''Wait'''
+  * 說明：暫停執行，直到指定的時間過去。
+  * 用法：<code>Application.Wait (Now + TimeValue("0:00:10"))</code>
+
+* '''OnTime'''
+  * 說明：安排在特定時間運行宏。
+  * 用法：<code>Application.OnTime EarliestTime:=Now + TimeValue("00:01:00"), Procedure:="MyMacro"</code>
+
+=== 示例 ===
+<code>
+Sub Example()
+    ' 禁用螢幕更新和顯示警告
+    Application.ScreenUpdating = False
+    Application.DisplayAlerts = False
+    
+    ' 執行一些操作
+    Dim wb As Workbook
+    Set wb = Application.Workbooks.Open("C:\example.xlsx")
+    
+    ' 啟用螢幕更新和顯示警告
+    Application.ScreenUpdating = True
+    Application.DisplayAlerts = True
+End Sub
+</code>
+
+     
+== Workbook 對象 ==
+
+=== 常用屬性 ===
+* '''ActiveSheet'''
+  * 說明：返回當前工作簿中的活動工作表。
+  * 用法：<code>Set sheet = Workbook.ActiveSheet</code>
+
+* '''FullName'''
+  * 說明：返回工作簿的完整路徑和名稱。
+  * 用法：<code>Dim name As String : name = Workbook.FullName</code>
+
+* '''Name'''
+  * 說明：返回或設置工作簿的名稱。
+  * 用法：<code>Dim name As String : name = Workbook.Name</code>
+
+* '''Path'''
+  * 說明：返回工作簿的路徑，不包括檔案名。
+  * 用法：<code>Dim path As String : path = Workbook.Path</code>
+
+* '''Sheets'''
+  * 說明：返回工作簿中的所有工作表和圖表的集合。
+  * 用法：<code>Set sheets = Workbook.Sheets</code>
+
+* '''Worksheets'''
+  * 說明：返回工作簿中的所有工作表的集合。
+  * 用法：<code>Set ws = Workbook.Worksheets</code>
+
+* '''ReadOnly'''
+  * 說明：返回布爾值，指示工作簿是否以唯讀模式打開。
+  * 用法：<code>Dim readOnly As Boolean : readOnly = Workbook.ReadOnly</code>
+
+=== 常用方法 ===
+* '''Activate'''
+  * 說明：激活工作簿。
+  * 用法：<code>Workbook.Activate</code>
+
+* '''Close'''
+  * 說明：關閉工作簿，可以選擇是否保存更改。
+  * 用法：<code>Workbook.Close SaveChanges:=True</code>
+
+* '''Save'''
+  * 說明：保存工作簿。
+  * 用法：<code>Workbook.Save</code>
+
+* '''SaveAs'''
+  * 說明：將工作簿另存為新檔案。
+  * 用法：<code>Workbook.SaveAs Filename:="C:\newname.xlsx"</code>
+
+* '''RefreshAll'''
+  * 說明：刷新工作簿中的所有外部數據範圍和樞紐分析表。
+  * 用法：<code>Workbook.RefreshAll</code>
+
+* '''PrintOut'''
+  * 說明：打印工作簿。
+  * 用法：<code>Workbook.PrintOut</code>
+
+=== 示例 ===
+<code>
+Sub WorkbookExample()
+    ' 打開一個工作簿
+    Dim wb As Workbook
+    Set wb = Application.Workbooks.Open("C:\example.xlsx")
+    
+    ' 激活工作簿
+    wb.Activate
+    
+    ' 獲取工作簿名稱
+    Dim wbName As String
+    wbName = wb.Name
+    MsgBox "工作簿名稱: " & wbName
+    
+    ' 保存工作簿
+    wb.Save
+    
+    ' 關閉工作簿
+    wb.Close SaveChanges:=True
+End Sub
+</code>
+
+== Worksheet 對象 ==
+
+=== 常用屬性 ===
+* '''Name'''
+  * 說明：返回或設置工作表的名稱。
+  * 用法：<code>Worksheet.Name = "NewSheetName"</code>
+
+* '''Cells'''
+  * 說明：返回工作表中所有儲存格的範圍。
+  * 用法：<code>Set allCells = Worksheet.Cells</code>
+
+* '''Range'''
+  * 說明：返回工作表中一個範圍的對象。
+  * 用法：<code>Set rng = Worksheet.Range("A1:B2")</code>
+
+* '''UsedRange'''
+  * 說明：返回工作表中已使用範圍的對象。
+  * 用法：<code>Set usedRng = Worksheet.UsedRange</code>
+
+* '''Rows'''
+  * 說明：返回工作表中所有行的範圍。
+  * 用法：<code>Set rows = Worksheet.Rows</code>
+
+* '''Columns'''
+  * 說明：返回工作表中所有列的範圍。
+  * 用法：<code>Set columns = Worksheet.Columns</code>
+
+* '''Index'''
+  * 說明：返回工作表在工作簿中的索引號。
+  * 用法：<code>Dim index As Integer : index = Worksheet.Index</code>
+
+* '''Visible'''
+  * 說明：返回或設置工作表的可見性。
+  * 用法：<code>Worksheet.Visible = xlSheetVisible</code>
+
+=== 常用方法 ===
+* '''Activate'''
+  * 說明：激活工作表。
+  * 用法：<code>Worksheet.Activate</code>
+
+* '''Copy'''
+  * 說明：複製工作表到新的位置。
+  * 用法：<code>Worksheet.Copy After:=Workbooks("Book1").Sheets(1)</code>
+
+* '''Delete'''
+  * 說明：刪除工作表。
+  * 用法：<code>Worksheet.Delete</code>
+
+* '''Move'''
+  * 說明：移動工作表到新的位置。
+  * 用法：<code>Worksheet.Move After:=Workbooks("Book1").Sheets(1)</code>
+
+* '''Protect'''
+  * 說明：保護工作表，使其無法編輯。
+  * 用法：<code>Worksheet.Protect Password:="password"</code>
+
+* '''Unprotect'''
+  * 說明：取消工作表的保護。
+  * 用法：<code>Worksheet.Unprotect Password:="password"</code>
+
+* '''Calculate'''
+  * 說明：計算工作表中的所有公式。
+  * 用法：<code>Worksheet.Calculate</code>
+
+=== 示例 ===
+<code>
+Sub WorksheetExample()
+    ' 取得當前活動的工作表
+    Dim ws As Worksheet
+    Set ws = Application.ActiveSheet
+    
+    ' 更改工作表名稱
+    ws.Name = "NewSheetName"
+    
+    ' 激活工作表
+    ws.Activate
+    
+    ' 獲取使用範圍
+    Dim usedRange As Range
+    Set usedRange = ws.UsedRange
+    MsgBox "已使用範圍: " & usedRange.Address
+    
+    ' 保護工作表
+    ws.Protect Password:="password"
+    
+    ' 取消保護工作表
+    ws.Unprotect Password:="password"
+End Sub
+</code>
+
+== Range 對象常用屬性 ==
+
+=== Value ===
+* '''描述''': 返回或設置範圍內的值。
+* '''用法''': <code>Range("A1").Value = "Hello"</code>
+
+=== Address ===
+* '''描述''': 返回範圍的地址。
+* '''用法''': <code>Range("A1:C3").Address</code>
+
+=== Font ===
+* '''描述''': 返回字體對象，可以設置字體屬性（如粗體、字體大小等）。
+* '''用法''': <code>Range("A1").Font.Bold = True</code>
+
+=== Interior ===
+* '''描述''': 返回範圍的內部對象，用於設置範圍的內部屬性（如背景色）。
+* '''用法''': <code>Range("A1").Interior.Color = RGB(255, 0, 0)</code>
+
+=== NumberFormat ===
+* '''描述''': 返回或設置範圍的數字格式。
+* '''用法''': <code>Range("A1").NumberFormat = "0.00"</code>
+
+=== Rows ===
+* '''描述''': 返回範圍內的所有行的集合。
+* '''用法''': <code>Range("A1:C3").Rows.Count</code>
+
+=== Columns ===
+* '''描述''': 返回範圍內的所有列的集合。
+* '''用法''': <code>Range("A1:C3").Columns.Count</code>
+
+=== Formula ===
+* '''描述''': 返回或設置範圍內的公式。
+* '''用法''': <code>Range("A1").Formula = "=SUM(B1:B10)"</code>
+
+=== Cells ===
+* '''描述''': 返回範圍內的所有儲存格的集合。
+* '''用法''': <code>Range("A1:C3").Cells(1, 1).Value</code>
+
+=== EntireRow ===
+* '''描述''': 返回包含整個範圍的行。
+* '''用法''': <code>Range("A1").EntireRow.Delete</code>
+
+=== EntireColumn ===
+* '''描述''': 返回包含整個範圍的列。
+* '''用法''': <code>Range("A1").EntireColumn.Delete</code>
+
+== Range 對象常用方法 ==
+
+=== Select ===
+* '''描述''': 選擇範圍。
+* '''用法''': <code>Range("A1:C3").Select</code>
+
+=== Copy ===
+* '''描述''': 複製範圍。
+* '''用法''': <code>Range("A1:C3").Copy Destination:=Range("D1")</code>
+
+=== Clear ===
+* '''描述''': 清除範圍內的所有內容和格式。
+* '''用法''': <code>Range("A1:C3").Clear</code>
+
+=== Delete ===
+* '''描述''': 刪除範圍。
+* '''用法''': <code>Range("A1").Delete</code>
+
+=== PasteSpecial ===
+* '''描述''': 將剪貼板內容粘貼到範圍，並應用特殊選項。
+* '''用法''': <code>Range("A1").PasteSpecial Paste:=xlPasteValues</code>
+
+=== Find ===
+* '''描述''': 在範圍內查找指定的值。
+* '''用法''': <code>Range("A1:C10").Find(What:="Hello")</code>
+
+=== Sort ===
+* '''描述''': 對範圍進行排序。
+* '''用法''': <code>Range("A1:C10").Sort Key1:=Range("A1"), Order1:=xlAscending</code>
+
+=== Autofill ===
+* '''描述''': 對範圍進行自動填充。
+* '''用法''': <code>Range("A1").AutoFill Destination:=Range("A1:A10")</code>
+
+=== Resize ===
+* '''描述''': 返回按指定行數和列數調整大小的範圍。
+* '''
+== Chart 對象 ==
+
+=== 常用屬性 ===
+* '''Name'''
+  * 說明：返回或設置圖表的名稱。
+  * 用法：<code>Chart.Name = "NewChartName"</code>
+
+* '''ChartTitle'''
+  * 說明：返回或設置圖表標題。
+  * 用法：<code>Chart.ChartTitle.Text = "Sales Data"</code>
+
+* '''ChartType'''
+  * 說明：返回或設置圖表的類型。
+  * 用法：<code>Chart.ChartType = xlColumnClustered</code>
+
+* '''SeriesCollection'''
+  * 說明：返回圖表中的數據系列集合。
+  * 用法：<code>Set series = Chart.SeriesCollection</code>
+
+* '''HasLegend'''
+  * 說明：返回或設置圖表是否顯示圖例。
+  * 用法：<code>Chart.HasLegend = True</code>
+
+* '''Legend'''
+  * 說明：返回圖表的圖例對象。
+  * 用法：<code>Set legend = Chart.Legend</code>
+
+* '''PlotArea'''
+  * 說明：返回圖表的繪圖區域對象。
+  * 用法：<code>Set plotArea = Chart.PlotArea</code>
+
+* '''Axes'''
+  * 說明：返回圖表的軸對象集合。
+  * 用法：<code>Set axes = Chart.Axes</code>
+
+=== 常用方法 ===
+* '''SetSourceData'''
+  * 說明：設置圖表的數據源。
+  * 用法：<code>Chart.SetSourceData Source:=Worksheets("Sheet1").Range("A1:B10")</code>
+
+* '''Export'''
+  * 說明：將圖表導出為圖片文件。
+  * 用法：<code>Chart.Export Filename:="C:\Chart.png", FilterName:="PNG"</code>
+
+* '''Copy'''
+  * 說明：將圖表複製到剪貼簿。
+  * 用法：<code>Chart.Copy</code>
+
+* '''Delete'''
+  * 說明：刪除圖表。
+  * 用法：<code>Chart.Delete</code>
+
+* '''ApplyDataLabels'''
+  * 說明：應用數據標籤到圖表中的所有數據系列。
+  * 用法：<code>Chart.ApplyDataLabels</code>
+
+=== 示例 ===
+<code>
+Sub ChartExample()
+    ' 添加一個圖表
+    Dim ws As Worksheet
+    Set ws = Worksheets("Sheet1")
+    Dim chartObj As ChartObject
+    Set chartObj = ws.ChartObjects.Add(Left:=100, Width:=375, Top:=50, Height:=225)
+    
+    ' 設置圖表的數據源
+    Dim chart As Chart
+    Set chart = chartObj.Chart
+    chart.SetSourceData Source:=ws.Range("A1:B10")
+    
+    ' 設置圖表類型和標題
+    chart.ChartType = xlColumnClustered
+    chart.ChartTitle.Text = "Sales Data"
+    
+    ' 顯示圖例
+    chart.HasLegend = True
+    
+    ' 將圖表導出為圖片
+    chart.Export Filename:="C:\Chart.png", FilterName:="PNG"
+End Sub
+</code>
+== PivotTable 對象 ==
+
+=== 常用屬性 ===
+* '''Name'''
+  * 說明：返回或設置樞紐分析表的名稱。
+  * 用法：<code>PivotTable.Name = "NewPivotTableName"</code>
+
+* '''PivotFields'''
+  * 說明：返回樞紐分析表中的所有字段的集合。
+  * 用法：<code>Set fields = PivotTable.PivotFields</code>
+
+* '''RowFields'''
+  * 說明：返回或設置樞紐分析表中的行字段集合。
+  * 用法：<code>Set rowFields = PivotTable.RowFields</code>
+
+* '''ColumnFields'''
+  * 說明：返回或設置樞紐分析表中的列字段集合。
+  * 用法：<code>Set colFields = PivotTable.ColumnFields</code>
+
+* '''DataFields'''
+  * 說明：返回或設置樞紐分析表中的數據字段集合。
+  * 用法：<code>Set dataFields = PivotTable.DataFields</code>
+
+* '''PageFields'''
+  * 說明：返回或設置樞紐分析表中的頁字段集合。
+  * 用法：<code>Set pageFields = PivotTable.PageFields</code>
+
+* '''TableRange1'''
+  * 說明：返回樞紐分析表的整個範圍（不包括頁字段）。
+  * 用法：<code>Set tblRange = PivotTable.TableRange1</code>
+
+* '''TableRange2'''
+  * 說明：返回樞紐分析表的整個範圍（包括頁字段）。
+  * 用法：<code>Set tblRange = PivotTable.TableRange2</code>
+
+* '''PivotCache'''
+  * 說明：返回樞紐分析表的樞紐快取對象。
+  * 用法：<code>Set cache = PivotTable.PivotCache</code>
+
+=== 常用方法 ===
+* '''AddFields'''
+  * 說明：向樞紐分析表中添加行、列或頁字段。
+  * 用法：<code>PivotTable.AddFields RowFields:="Field1", ColumnFields:="Field2"</code>
+
+* '''PivotFields'''
+  * 說明：返回指定字段的 PivotField 對象。
+  * 用法：<code>Set pField = PivotTable.PivotFields("Field1")</code>
+
+* '''RefreshTable'''
+  * 說明：刷新樞紐分析表以顯示最新數據。
+  * 用法：<code>PivotTable.RefreshTable</code>
+
+* '''PivotCache'''
+  * 說明：返回或設置樞紐分析表的樞紐快取。
+  * 用法：<code>Set pCache = PivotTable.PivotCache</code>
+
+* '''ShowPages'''
+  * 說明：為每個頁字段項創建一個新的工作表。
+  * 用法：<code>PivotTable.ShowPages PageField:="Field1"</code>
+
+=== 示例 ===
+<code>
+Sub PivotTableExample()
+    ' 創建樞紐分析表
+    Dim ws As Worksheet
+    Set ws = Worksheets("Sheet1")
+    Dim pCache As PivotCache
+    Set pCache = ThisWorkbook.PivotCaches.Create(SourceType:=xlDatabase, SourceData:=ws.Range("A1:D100"))
+    
+    Dim pTable As PivotTable
+    Set pTable = pCache.CreatePivotTable(TableDestination:=ws.Range("F1"), TableName:="SalesPivotTable")
+    
+    ' 添加行和列字段
+    pTable.PivotFields("Product").Orientation = xlRowField
+    pTable.PivotFields("Region").Orientation = xlColumnField
+    
+    ' 添加數據字段
+    pTable.AddDataField pTable.PivotFields("Sales"), "Sum of Sales", xlSum
+    
+    ' 設置樞紐分析表名稱
+    pTable.Name = "SalesPivotTable"
+    
+    ' 刷新樞紐分析表
+    pTable.RefreshTable
+End Sub
+</code>
