@@ -31,7 +31,6 @@
 * [SQL執行順序](https://github.com/boanr/X08201/wiki/SQL%E8%AA%9E%E5%8F%A5%E5%9F%B7%E8%A1%8C%E9%A0%86%E5%BA%8F%E7%94%A8)
  * [Chapter8-確認insert、delete、update時，想要確認是否有執行!](https://github.com/boanr/X08201/wiki/Chapter8-%E7%A2%BA%E8%AA%8Dinsert%E3%80%81delete%E3%80%81update%E6%99%82%EF%BC%8C%E6%83%B3%E8%A6%81%E7%A2%BA%E8%AA%8D%E6%98%AF%E5%90%A6%E6%9C%89%E5%9F%B7%E8%A1%8C!)
 * [SQL 做到xintec0621要的(ROW_NUMBER & CASE WHEN intro)](https://github.com/boanr/X08201/wiki/SQL-%E5%81%9A%E5%88%B0xintec0621%E8%A6%81%E7%9A%84)
-* [SQL 視窗函數（Window Functions）介紹](https://github.com/boanr/X08201/wiki/SQL-%E8%A6%96%E7%AA%97%E5%87%BD%E6%95%B8%EF%BC%88Window-Functions%EF%BC%89%E4%BB%8B%E7%B4%B9)
 * [SQL join 介紹](https://github.com/boanr/X08201/wiki/SQL-join-%E4%BB%8B%E7%B4%B9)
 * [SQL　left join 使用注意事項](https://github.com/boanr/X08201/wiki/SQL%E3%80%80left-join-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)
 
