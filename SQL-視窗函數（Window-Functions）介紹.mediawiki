@@ -29,6 +29,53 @@
 | 7 || 50 || C
 |}
 -----------------------------------------------------------
+'''ROW_NUMBER()'''<br> 
+是一種視窗函數（Window Function），它為查詢結果集中的每一行分配一個唯一的行號。在 SQL 中，這個函數經常用於對結果集進行分組和排序，並且可以在不同的分組中為每一行編號。它的典型語法如下：
+<source lang="sql">
+ROW_NUMBER() OVER (PARTITION BY column_name ORDER BY column_name)
+</source>
+* PARTITION BY 子句：用于将结果集划分为不同的分区。在每个分区中，行号将从 1 开始。如果省略这个子句  ROW_NUMBER() 将为整个结果集生成唯一的行号。
+* ORDER BY 子句：用于指定在每个分区中行号的分配顺序。
+{| class="wikitable"
+|-
+! OPNO !! QTY !! STAGE_NAME
+|-
+| 1 || 10 || A
+|-
+| 2 || 20 || A
+|-
+| 3 || 30 || B
+|-
+| 4 || 40 || B
+|-
+| 5 || 50 || C
+|}
+使用 ROW_NUMBER() 來為每個 STAGE_NAME 分組並按照 OPNO 排序生成行號：
+<source lang="sql">
+SELECT 
+    OPNO,
+    QTY,
+    STAGE_NAME,
+    ROW_NUMBER() OVER (PARTITION BY STAGE_NAME ORDER BY OPNO) AS rn
+FROM 
+    your_table;
+</source>
+{| class="wikitable"
+|-
+! OPNO !! QTY !! STAGE_NAME !! RN
+|-
+| 1 || 10 || A || 1
+|-
+| 2 || 20 || A || 2
+|-
+| 3 || 30 || B || 1
+|-
+| 4 || 40 || B || 2
+|-
+| 5 || 50 || C || 1
+|}
+在上面的結果集中，ROW_NUMBER() 為每個 STAGE_NAME 分組分配了行號，並且在每個分組內根據 OPNO 進行了排序。
+
 '''RANK()'''<br> 
 查詢使用
 <source lang="sql">
