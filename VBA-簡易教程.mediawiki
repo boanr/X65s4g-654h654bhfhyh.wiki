@@ -488,3 +488,88 @@ Sub PivotTableExample()
     pTable.RefreshTable
 End Sub
 </code>
+== Cells 方法和屬性 ==
+=== 方法 ===
+* '''Cells'''
+  * 說明：返回一個 Range 對象，代表指定工作表中的單元格。
+  * 用法：
+    <code>
+    Dim rng As Range
+    Set rng = Cells(1, 1)  ' 第一行第一列的單元格
+    </code>
+  * 參數：`Cells(row, column)`，其中 `row` 和 `column` 是整數，代表行號和列號。
+
+=== 常用屬性 ===
+* '''Value'''
+  * 說明：返回或設置指定單元格的值。
+  * 用法：
+    <code>
+    Dim val As Variant
+    val = Cells(1, 1).Value  ' 讀取單元格的值
+    Cells(1, 1).Value = 100  ' 設置單元格的值
+    </code>
+
+* '''Formula'''
+  * 說明：返回或設置指定單元格的公式。
+  * 用法：
+    <code>
+    Dim formula As String
+    formula = Cells(1, 2).Formula  ' 讀取單元格的公式
+    Cells(1, 2).Formula = "=A1 + B1"  ' 設置單元格的公式
+    </code>
+
+* '''Interior'''
+  * 說明：返回或設置指定單元格的內部（填充）格式。
+  * 用法：
+    <code>
+    Cells(1, 1).Interior.Color = RGB(255, 0, 0)  ' 設置單元格背景顏色為紅色
+    </code>
+
+* '''Font'''
+  * 說明：返回或設置指定單元格的字體格式。
+  * 用法：
+    <code>
+    Cells(1, 1).Font.Bold = True  ' 將單元格內容設置為粗體
+    </code>
+
+* '''Row'''
+  * 說明：返回指定單元格的行號。
+  * 用法：
+    <code>
+    Dim rowNumber As Long
+    rowNumber = Cells(1, 1).Row  ' 獲取第一個單元格的行號
+    </code>
+
+* '''Column'''
+  * 說明：返回指定單元格的列號。
+  * 用法：
+    <code>
+    Dim columnNumber As Long
+    columnNumber = Cells(1, 1).Column  ' 獲取第一個單元格的列號
+    </code>
+
+=== 示例 ===
+'''示例 1: 讀取單元格的值和設置背景顏色'''
+<code>
+Sub CellsExample()
+    ' 讀取單元格的值
+    Dim val As Variant
+    val = Cells(1, 1).Value
+    MsgBox "第一個單元格的值為：" & val
+    
+    ' 設置單元格的背景顏色
+    Cells(1, 1).Interior.Color = RGB(255, 0, 0)  ' 紅色
+End Sub
+</code>
+
+'''示例 2: 設置單元格的公式和字體格式'''
+<code>
+Sub FormulaAndFontExample()
+    ' 設置單元格的公式
+    Cells(1, 2).Formula = "=A1 + B1"
+    
+    ' 設置單元格的字體為粗體
+    Cells(1, 2).Font.Bold = True
+End Sub
+</code>
+
