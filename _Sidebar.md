@@ -5,6 +5,7 @@
   * [VBA常用整理報表function](https://github.com/boanr/X08201/wiki/VBA-%E7%B0%A1%E6%98%93%E6%95%99%E7%A8%8B3)
   * [VBA xlDown相關衍生](https://github.com/boanr/X08201/wiki/VBA-%E7%B0%A1%E6%98%93%E6%95%99%E7%A8%8B4)
   * [SQL 高級運用-PIVOT](https://github.com/boanr/X08201/wiki/SQL-%E7%B0%A1%E6%98%93%E8%AA%AA%E6%98%8E)
+  * [SQL 高級運用-window function](https://github.com/boanr/X08201/wiki/SQL-%E8%A6%96%E7%AA%97%E5%87%BD%E6%95%B8%EF%BC%88Window-Functions%EF%BC%89%E4%BB%8B%E7%B4%B9)
 ## VBA
   * [array](https://github.com/boanr/X08201/wiki/VBA-array)
   * [connect-oracle](https://github.com/boanr/X08201/wiki/VBA-connect-oracle)
