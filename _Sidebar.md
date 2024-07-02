@@ -19,7 +19,7 @@
  * [VBA 空值處理](https://github.com/boanr/X08201/wiki/VBA-%E7%A9%BA%E5%80%BC%E8%99%95%E7%90%86)
  * [VBA SORT(WIQC在前)](https://github.com/boanr/X08201/wiki/VBA-SORT(WIQC%E5%9C%A8%E5%89%8D))
  * [VBA 將detail process flow整理出來](https://github.com/boanr/X08201/wiki/VBA-%E5%B0%87detail-process-flow%E6%95%B4%E7%90%86%E5%87%BA%E4%BE%86)
-
+ * [VBA 將Lot History的run 整理出來] (https://github.com/boanr/X08201/wiki/VBA-%E5%B0%87Lot-History%E7%9A%84run-%E6%95%B4%E7%90%86%E5%87%BA%E4%BE%86)
 
 
 ## SQL
