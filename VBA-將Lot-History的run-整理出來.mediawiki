@@ -1,0 +1,85 @@
+<source lang="vb">
+Option Explicit
+Dim ws As Worksheet
+Dim va1 As Variant
+
+Public Sub LotHisMain()
+'    定義 range 要用 set
+'    Dim funcESF_var As Range
+'    Set funcESF_var = ExcelSheetFinding("1233", 4)
+    Sheets("OTHER").Select
+
+    va1 = Sheets("OTHER").Range("A2").Value
+    ExcelSheetFinding "1233", 9000, "H1:H8000"
+End Sub
+
+
+
+Private Sub ExcelSheetFinding(ByRef txt As String, ByVal frequency As Integer, ByVal loc As String)
+      '此方法搜尋指定欄的值
+      Dim c As Range
+      Dim searchStart As String
+      Dim searchRange As Range
+      Dim foundCells As Collection
+      Dim cellAddress As String
+
+      Dim i As Integer
+      
+      Set ws = Sheets.Add
+
+      Set foundCells = New Collection ' 初始化集合>>用來儲存找到的地址
+      Set searchRange = Sheets("LWorkCenter").Range(loc)
+
+'      常態搜尋整片用這個
+'      Set foundCell = Cells.Find(What:=txt, after:=searchStart, LookIn:=xlValues, LookAt _
+'        :=xlWhole, SearchOrder:=xlByRows, SearchDirection:=xlNext, MatchCase:= _
+'        False, MatchByte:=False, SearchFormat:=False)
+
+'     只搜索特定欄 key:xlByColumns and not use after:=searchStart
+    With searchRange
+         Set c = .Find(What:=txt, LookIn:=xlValues, LookAt _
+        :=xlWhole, SearchOrder:=xlByColumns, SearchDirection:=xlNext, MatchCase:= _
+        True, MatchByte:=False, SearchFormat:=False)
+    End With
+    
+    searchStart = c.Address
+    
+    For i = 1 To frequency
+        On Error Resume Next
+        
+        cellAddress = c.Address
+        foundCells.Add cellAddress, cellAddress
+        '相同的儲存格位址已經在集合中存在，則會觸發錯誤，因為集合的key必須是唯一的。
+        If Err.Number <> 0 Then
+            MsgBox "重複尋找，系統已停止動作。"
+            Exit Sub
+        End If
+        
+        On Error GoTo 0
+        
+'        If Not foundCell Is Nothing Then
+'            MsgBox "未找到" & txt
+'            Exit Sub
+'        End If
+
+        
+
+        
+        Sheets("LWorkCenter").Rows(c.row).COPY Destination:=ws.Rows(i)
+        'MsgBox "第 " & i & "次，位置為 " & c.Address
+        Set c = searchRange.FindNext(After:=c)
+        If c.Address = searchStart Then
+            MsgBox "已返回初始位置，執行退出動作"
+            Exit For
+        End If
+    Next i
+
+    ws.name = "DATA" & va1
+    Sheets("OTHER").Range("A2").Value = Sheets("OTHER").Range("A2").Value + 1
+End Sub
+
+
+
+
+
+</source>
