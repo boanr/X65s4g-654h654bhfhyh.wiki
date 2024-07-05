@@ -36,11 +36,3 @@
 * [SQL　left join 使用注意事項](https://github.com/boanr/X08201/wiki/SQL%E3%80%80left-join-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)
 
 
-
-
-## Xintec 新生訓練
-* [公司編碼原則](https://github.com/boanr/X08201/wiki/%E7%B7%A8%E7%A2%BC%E5%8E%9F%E5%89%87)
-* [網址用](https://github.com/boanr/X08201/wiki/%E7%B6%B2%E5%9D%80%E7%94%A8)
-* [機台轉換名詞解釋](https://github.com/boanr/X08201/wiki/%E6%A9%9F%E5%8F%B0%E8%BD%89%E6%8F%9B%E5%90%8D%E8%A9%9E%E8%A7%A3%E9%87%8B)
-* [名詞解釋](https://github.com/boanr/X08201/wiki/%E5%90%8D%E8%A9%9E%E8%A7%A3%E9%87%8B)
-* [傳遞資料須知](https://github.com/boanr/X08201/wiki/%E5%82%B3%E9%81%9E%E8%B3%87%E6%96%99%E9%A0%88%E7%9F%A5)
