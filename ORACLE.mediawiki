@@ -84,6 +84,19 @@ SELECT CURRENT_DATE FROM dual;
 <source lang="SQL">
 SELECT SYSTIMESTAMP FROM dual;
 </source>
+* **差異**:
+{| class="wikitable"
+|-
+! 特性 !! SYSDATE !! SYSTIMESTAMP
+|-
+| 数据类型 || DATE || TIMESTAMP WITH TIME ZONE
+|-
+| 精度 || 秒 || 纳秒
+|-
+| 时区 || 不包括时区信息 || 包括时区信息
+|-
+| 示例 || SELECT SYSDATE FROM dual; || SELECT SYSTIMESTAMP FROM dual;
+|}
 
 === CURRENT_TIMESTAMP ===
 * **语法**: `CURRENT_TIMESTAMP`
