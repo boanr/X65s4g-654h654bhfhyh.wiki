@@ -33,7 +33,16 @@ SET timeing on   '跟蹤該語句執行完成的時間
    ALTER TABLE TAB_TEST DROP CONSTRAINT PK_TAB_TEST;
 </source>
 
-truncate table <table name> '刪除時要補這句，不然是放不出記憶體
+* 刪除時要補這句，不然是放不出記憶體
+<source lang="SQL">
+   truncate table <table name>
+</source>
 
-where rownum  <=20 '只取前20筆
+* 只取前20筆
+<source lang="SQL">
+   where rownum  <=20 
+</source>
+
+* 自動刪除資料表
+
  
