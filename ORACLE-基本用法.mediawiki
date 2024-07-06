@@ -1,6 +1,12 @@
+== ORACLE 中的一些用法 ==
+=== 統計資料  ===
+* 範例
+<source lang="SQL">
 SET AUTOTRACE ON '跟蹤sql的計畫與統計資訊
 SET linesize 1000
 SET timeing on   '跟蹤該語句執行完成的時間
+</source>
+
 
 ' recursive  calls 走了幾次遞迴
 ' consistent gets  走了幾次邏輯讀
