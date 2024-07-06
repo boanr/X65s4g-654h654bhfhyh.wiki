@@ -1,0 +1,199 @@
+== ORACLE 中的一些用法 ==
+=== WHERE 運算符  ===
+{| class="wikitable"
+|-
+! 操作符 !! 描述
+|-
+| = || 等于
+|-
+| <> || 不等于
+|-
+| > || 大于
+|-
+| < || 小于
+|-
+| >= || 大于等于
+|-
+| <= || 小于等于
+|-
+| BETWEEN || 在某个范围内
+|-
+| LIKE || 搜索某种模式
+|-
+| AND || 邏輯和
+|-
+| OR || 邏輯或
+|-
+| DESC || 降序
+|}
+
+=== SQL 萬用字元 ===
+
+{| class="wikitable"
+|-
+! 萬用字元 !! 描述
+|-
+| % || 替代一个或多个字符
+|-
+| _ || 仅替代一个字符
+|-
+| [charlist] || 字符列中的任何单一字符
+|-
+| [^charlist] 或者 [!charlist] || 不在字符列中的任何单一字符
+|}
+* '''EX'''
+  * 說明：現在，我們希望從上面的 "Persons" 表格中選取居住的城市以 "A" 或 "L" 或 "N" 開頭的人：
+<source lang="SQL">
+  SELECT * FROM Persons WHERE City LIKE '[ALN]%'
+</source>
+  * 說明：現在，我們希望從上面的 "Persons" 表格中選取居住的城市以 NOT "A" 或 "L" 或 "N" 開頭的人：
+<source lang="SQL">
+  SELECT * FROM Persons WHERE City LIKE '[!ALN]%
+</source>
+
+=== SQL IN 操作KEY ===
+* 說明：IN 操作符允许我们在 WHERE 子句中规定多个值。
+<source lang="SQL">
+ SELECT column_name(s) FROM table_name WHERE column_name IN (value1,value2,...)
+</source>
+
+== Oracle 日期函数 ==
+
+Oracle 提供了多种日期函数，用于处理和操作日期数据。以下是一些常用的日期函数：
+
+=== SYSDATE ===
+* **语法**: `SYSDATE`
+* **描述**: 返回当前系统日期和时间。
+* **示例**:
+<source lang="SQL">
+SELECT SYSDATE FROM dual;
+</source>
+
+=== CURRENT_DATE ===
+* **语法**: `CURRENT_DATE`
+* **描述**: 返回当前会话时区中的当前日期和时间。
+* **示例**:
+<source lang="SQL">
+SELECT CURRENT_DATE FROM dual;
+</source>
+
+=== SYSTIMESTAMP ===
+* **语法**: `SYSTIMESTAMP`
+* **描述**: 返回当前系统时间戳，包括日期和时间，以及时区。
+* **示例**:
+<source lang="SQL">
+SELECT SYSTIMESTAMP FROM dual;
+</source>
+
+=== CURRENT_TIMESTAMP ===
+* **语法**: `CURRENT_TIMESTAMP`
+* **描述**: 返回当前会话时区中的当前时间戳，包括日期和时间。
+* **示例**:
+<source lang="SQL">
+SELECT CURRENT_TIMESTAMP FROM dual;
+</source>
+
+=== LOCALTIMESTAMP ===
+* **语法**: `LOCALTIMESTAMP`
+* **描述**: 返回当前会话时区中的当前时间戳，不包括时区。
+* **示例**:
+<source lang="SQL">
+SELECT LOCALTIMESTAMP FROM dual;
+</source>
+
+=== DBTIMEZONE ===
+* **语法**: `DBTIMEZONE`
+* **描述**: 返回数据库时区。
+* **示例**:
+<source lang="SQL">
+SELECT DBTIMEZONE FROM dual;
+</source>
+
+=== SESSIONTIMEZONE ===
+* **语法**: `SESSIONTIMEZONE`
+* **描述**: 返回当前会话的时区。
+* **示例**:
+<source lang="SQL">
+SELECT SESSIONTIMEZONE FROM dual;
+</source>
+
+=== EXTRACT ===
+* **语法**: `EXTRACT(<component> FROM <datetime>)`
+* **描述**: 从日期时间值中提取指定的部分（如 YEAR、MONTH、DAY）。
+* **示例**:
+<source lang="SQL">
+SELECT EXTRACT(YEAR FROM SYSDATE) FROM dual;
+</source>
+
+=== TO_DATE ===
+* **语法**: `TO_DATE(char[, 'format_model'])`
+* **描述**: 将字符串转换为日期类型。
+* **示例**:
+<source lang="SQL">
+SELECT TO_DATE('2024-07-06', 'YYYY-MM-DD') FROM dual;
+</source>
+
+=== TO_CHAR ===
+* **语法**: `TO_CHAR(date[, 'format_model'])`
+* **描述**: 将日期类型转换为字符串。
+* **示例**:
+<source lang="SQL">
+SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD') FROM dual;
+</source>
+
+=== ADD_MONTHS ===
+* **语法**: `ADD_MONTHS(date, integer)`
+* **描述**: 向日期添加指定的月数。
+* **示例**:
+<source lang="SQL">
+SELECT ADD_MONTHS(SYSDATE, 6) FROM dual;
+</source>
+
+=== LAST_DAY ===
+* **语法**: `LAST_DAY(date)`
+* **描述**: 返回给定日期所在月份的最后一天。
+* **示例**:
+<source lang="SQL">
+SELECT LAST_DAY(SYSDATE) FROM dual;
+</source>
+
+=== NEXT_DAY ===
+* **语法**: `NEXT_DAY(date, 'day')`
+* **描述**: 返回给定日期之后的下一个指定星期几。
+* **示例**:
+<source lang="SQL">
+SELECT NEXT_DAY(SYSDATE, 'MONDAY') FROM dual;
+</source>
+
+=== MONTHS_BETWEEN ===
+* **语法**: `MONTHS_BETWEEN(date1, date2)`
+* **描述**: 计算两个日期之间的月数。
+* **示例**:
+<source lang="SQL">
+SELECT MONTHS_BETWEEN(SYSDATE, TO_DATE('2024-01-01', 'YYYY-MM-DD')) FROM dual;
+</source>
+
+=== NEW_TIME ===
+* **语法**: `NEW_TIME(date, 'zone1', 'zone2')`
+* **描述**: 将日期从一个时区转换为另一个时区。
+* **示例**:
+<source lang="SQL">
+SELECT NEW_TIME(SYSDATE, 'PST', 'EST') FROM dual;
+</source>
+
+=== ROUND ===
+* **语法**: `ROUND(date[, 'format_model'])`
+* **描述**: 将日期四舍五入到指定的日期单位。
+* **示例**:
+<source lang="SQL">
+SELECT ROUND(SYSDATE, 'MONTH') FROM dual;
+</source>
+
+=== TRUNC ===
+* **语法**: `TRUNC(date[, 'format_model'])`
+* **描述**: 将日期截断到指定的日期单位。
+* **示例**:
+<source lang="SQL">
+SELECT TRUNC(SYSDATE, 'MONTH') FROM dual;
+</source>
+
