@@ -7,9 +7,9 @@ SET linesize 1000
 SET timeing on   '跟蹤該語句執行完成的時間
 </source>
 * 報表解釋
-' recursive  calls 走了幾次遞迴
-' consistent gets  走了幾次邏輯讀
-' physical   reads 走了幾次物理讀
+' recursive  calls 走了幾次遞迴 <br>
+' consistent gets  走了幾次邏輯讀 <br>
+' physical   reads 走了幾次物理讀 <br>
 
 === 資料庫索引操作  ===
 * 範例
