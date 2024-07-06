@@ -9,7 +9,7 @@
   * [SQL 高級運用-Common Table Expressions](https://github.com/boanr/X08201/wiki/SQL-%E7%B0%A1%E6%98%93%E8%AA%AA%E6%98%8E3)
   * [VBA 排序高級用法](https://github.com/boanr/X65s4g-654h654bhfhyh/wiki/VBA-%E6%8E%92%E5%BA%8F%E9%AB%98%E7%B4%9A%E7%94%A8%E6%B3%95)
   * [ORACLE 基本用法](https://github.com/boanr/X65s4g-654h654bhfhyh/wiki/ORACLE-%E5%9F%BA%E6%9C%AC%E7%94%A8%E6%B3%95)
-  * [ORACLE](https://github.com/boanr/X65s4g-654h654bhfhyh/wiki/ORACLE)
+  * [ORACLE KEY WORD](https://github.com/boanr/X65s4g-654h654bhfhyh/wiki/ORACLE-KEY-WORD)
 ## VBA
   * [array](https://github.com/boanr/X08201/wiki/VBA-array)
   * [connect-oracle](https://github.com/boanr/X08201/wiki/VBA-connect-oracle)
