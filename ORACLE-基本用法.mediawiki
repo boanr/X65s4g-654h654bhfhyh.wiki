@@ -6,12 +6,13 @@ SET AUTOTRACE ON '跟蹤sql的計畫與統計資訊
 SET linesize 1000
 SET timeing on   '跟蹤該語句執行完成的時間
 </source>
-
-
+* 報表解釋
 ' recursive  calls 走了幾次遞迴
 ' consistent gets  走了幾次邏輯讀
 ' physical   reads 走了幾次物理讀
 
+=== 資料庫索引操作  ===
+* 範例
 * 建立索引
 <source lang="SQL">
    create index 索引名 on 表名(列名);
@@ -21,7 +22,7 @@ SET timeing on   '跟蹤該語句執行完成的時間
    SELECT CONSTRAINT_NAME FROM DBA_CONSTRAINTS WHERE TABLE_NAME='TAB_TEST';
 </source>
 
-
+=== 資料庫主鍵操作  ===
 * 添加主鍵約束
 <source lang="SQL">
   ALTER TABLE TAB_TEST
@@ -33,22 +34,88 @@ SET timeing on   '跟蹤該語句執行完成的時間
 <source lang="SQL">
   SELECT CONSTRAINT_NAME FROM DBA_CONSTRAINTS WHERE TABLE_NAME='TAB_TEST';
 </source>
-
 * 刪除對應的約束就會自動刪除該索引
 <source lang="SQL">
    ALTER TABLE TAB_TEST DROP CONSTRAINT PK_TAB_TEST;
 </source>
 
+== 刪除無法釋出記憶體操作  ==
 * 刪除時要補這句，不然是放不出記憶體
 <source lang="SQL">
    truncate table <table name>
 </source>
 
-* 只取前20筆
+== 自動刪除資料表  ==
+=== ON COMMIT DELETE ROWS（只要commit就將資料除）  ===
+* 範例
 <source lang="SQL">
-   where rownum  <=20 
+  CREATE GLOBAL TEMPORARY TABLE CUSADMIN.TMP_GGG
+  (
+    A  VARCHAR2(100 BYTE),
+    B  VARCHAR2(100 BYTE)
+  )
+  ON COMMIT DELETE ROWS
+  NOCACHE;
+
+  insert into cusadmin.tmp_ggg values('aa','bb');
+  
+  select * from cusadmin.tmp_ggg;
+</source>
+{| class="wikitable"
+|-
+! A !! B
+|-
+| aa || bb
+|}
+<source lang="SQL">
+commit;
+select * from cusadmin.tmp_ggg;
+</source>
+{| class="wikitable"
+|-
+! RESULT
+|-
+| no rows selected
+|}
+
+=== ON COMMIT PRESERVE ROWS（在同一Sessin期間，資料是保存的）  ===
+<source lang="SQL">
+ CREATE GLOBAL TEMPORARY TABLE CUSADMIN.TMP_GGG
+  (
+    A  VARCHAR2(100 BYTE),
+    B  VARCHAR2(100 BYTE)
+  )
+  ON COMMIT PRESERVE ROWS
+  NOCACHE;
+
+  insert into cusadmin.tmp_ggg values('aa','bb');
+  
+  select * from cusadmin.tmp_ggg;
+</source>
+{| class="wikitable"
+|-
+! A !! B
+|-
+| aa || bb
+|}
+<source lang="SQL">
+commit;
+select * from cusadmin.tmp_ggg;
+</source>
+{| class="wikitable"
+|-
+! A !! B
+|-
+| aa || bb
+|}
+
+<source lang="SQL">
+disconnect;
 </source>
 
-* 自動刪除資料表
-
- 
+{| class="wikitable"
+|-
+! RESULT
+|-
+| no rows selected
+|}
