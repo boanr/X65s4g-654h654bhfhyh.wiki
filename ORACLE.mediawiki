@@ -41,12 +41,12 @@
 |-
 | [^charlist] 或者 [!charlist] || 不在字符列中的任何单一字符
 |}
-* '''EX'''
-  * 說明：現在，我們希望從上面的 "Persons" 表格中選取居住的城市以 "A" 或 "L" 或 "N" 開頭的人：
+
+* 範例說明：現在，我們希望從上面的 "Persons" 表格中選取居住的城市以 "A" 或 "L" 或 "N" 開頭的人：
 <source lang="SQL">
   SELECT * FROM Persons WHERE City LIKE '[ALN]%'
 </source>
-  * 說明：現在，我們希望從上面的 "Persons" 表格中選取居住的城市以 NOT "A" 或 "L" 或 "N" 開頭的人：
+* 範例說明：現在，我們希望從上面的 "Persons" 表格中選取居住的城市以 NOT "A" 或 "L" 或 "N" 開頭的人：
 <source lang="SQL">
   SELECT * FROM Persons WHERE City LIKE '[!ALN]%
 </source>
