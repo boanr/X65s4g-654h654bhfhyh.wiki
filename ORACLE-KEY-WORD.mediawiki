@@ -1,4 +1,9 @@
 == ORACLE 中的一些用法 ==
+=== 需要BY的語句 ===
+* PARTITION BY 格式= OVER(PARTITION BY 主分組 外掛 ORDER BY 主排序欄位) ，以分析函數 SUM、COUNT、AVG、MIN、MAX及ROW_NUMBER等26個為主
+* GROUP BY     格式= WHERE 條件 GROUP BY 想分組欄位  
+* ORDER BY     格式= WHERE 條件 ORDER BY 主排序欄位 
+* 註: SUM、COUNT、AVG、MIN、MAX 一般是分組函數後面接 OVER 就是分析函數
 === 單引號 ===
 * 描述 通常文都以單引號呈現
 * 範例
