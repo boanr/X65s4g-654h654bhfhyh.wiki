@@ -22,24 +22,24 @@
   括號 () 有許多不同的用途，但不能隨便使用
 1. 函数調用
 * 範例: 
-  <source lang="SQL">
-     TO_CHAR(SYSDATE, 'YYYY-MM-DD')
-  </source>
+<source lang="SQL">
+  TO_CHAR(SYSDATE, 'YYYY-MM-DD')
+</source>
 2. 算術表達式
 * 範例: 
-  <source lang="SQL">
-    (2 + 3) * 4
-  </source>
+<source lang="SQL">
+  (2 + 3) * 4
+</source>
 3. 子查詢
 * 範例: 
-  <source lang="SQL">
-    WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'Sales');
-  </source>
+<source lang="SQL">
+   WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'Sales');
+</source>
 4. 條件和邏輯表達式
 * 範例: 
-  <source lang="SQL">
-    WHERE (department_id = 10 AND salary > 5000) OR (department_id = 20 AND salary > 10000);
-  </source>
+<source lang="SQL">
+   WHERE (department_id = 10 AND salary > 5000) OR (department_id = 20 AND salary > 10000);
+</source>
 
 
 
