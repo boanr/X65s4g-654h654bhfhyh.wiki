@@ -117,7 +117,7 @@ HAVING 子句过滤：
 
 另一個獨立子查詢相關的問題返回每月最後實際訂單日期發生的訂單，需要注意的是，每月最後的實際訂單的日期可能不是最後一天，例如:周末可能沒有訂單產生。
 <br>【慢!】<br>
-查詢邏輯是:子查詢回傳M行但沒形成表，然後假設where語句回傳N行，讓子查詢會被檢查N次，也就是M*N行，在輸出N行，TOTAL就是N+M*N<br>
+查詢邏輯是:子查詢from orders回傳M行但沒形成表，然後假設where orderdate in 回傳N行，讓子查詢會被檢查N次，也就是M*N行，在輸出N行，TOTAL就是N+M*N<br>
 <source lang="SQL">
 Select order_id,costomer_id,employee_id,orderdate from orders as A 
   where orderdate in 
