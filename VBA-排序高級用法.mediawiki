@@ -1,14 +1,24 @@
 <source lang="vb">
-    ActiveWorkbook.Worksheets("工作表1").ListObjects("表格1").Sort.SortFields.Clear
-    '工作表1" 中的 "表格1" 內的 "c" 列進行升序排序
-    'Order：指定排序的順序，這裡是升序排序
-    ActiveWorkbook.Worksheets("工作表1").ListObjects("表格1").Sort.SortFields.Add2 Key _
-        :=Range("表格1[[#All],[c]]"), SortOn:=xlSortOnValues, Order:=xlAscending, _
-        DataOption:=xlSortNormal
-    With ActiveWorkbook.Worksheets("工作表1").ListObjects("表格1").Sort
-        .Header = xlYes    'Header：指定表格是否有標題、xlYes：表示表格包含標題行。
-        .MatchCase = False 'MatchCase：指定排序時是否區分大小寫。
-        .Orientation = xlTopToBottom 'Orientation：指定排序的方向 ; xlTopToBottom：表示從上到下排序。
+    Dim ws As Worksheet
+    Dim lo As ListObject
+    
+    ' 設置工作表
+    Set ws = ActiveWorkbook.Worksheets("工作表1")
+    
+    ' 設置表格
+    Set lo = ws.ListObjects("表格1")
+    
+    ' 清除現有的排序字段
+    lo.Sort.SortFields.Clear
+    
+    ' 添加新的排序字段
+    lo.Sort.SortFields.Add2 Key:=lo.ListColumns("c").Range, SortOn:=xlSortOnValues, Order:=xlAscending, DataOption:=xlSortNormal
+    
+    ' 應用排序
+    With lo.Sort
+        .Header = xlYes
+        .MatchCase = False
+        .Orientation = xlTopToBottom
         .SortMethod = xlPinYin
         .Apply
     End With
