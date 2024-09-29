@@ -37,5 +37,5 @@
 * [SQL 做到xintec0621要的](https://github.com/boanr/X08201/wiki/SQL-%E5%81%9A%E5%88%B0xintec0621%E8%A6%81%E7%9A%84)
 * [SQL join 介紹](https://github.com/boanr/X08201/wiki/SQL-join-%E4%BB%8B%E7%B4%B9)
 * [SQL　left join 使用注意事項](https://github.com/boanr/X08201/wiki/SQL%E3%80%80left-join-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)
-
+* [反查母批](https://github.com/boanr/X65s4g-654h654bhfhyh/wiki/SPL_SPU%E5%8F%8D%E6%9F%A5%E6%98%AF%E5%90%A6%E6%9C%89%E6%AF%8D%E6%89%B9)
 
