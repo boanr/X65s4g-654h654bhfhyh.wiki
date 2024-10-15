@@ -2,8 +2,10 @@
 
 第一種方式
 
-<source lang="C#">
+<source lang="csharp">
+
 using System;
+
 class Program
 {
     static void Main()
@@ -24,7 +26,7 @@ class Program
 
 第二種方式
 
-<source lang="C#">
+<source lang="csharp">
 using System;
 class Program
 {
