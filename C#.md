@@ -4,7 +4,6 @@
 
 <source lang="C#">
 using System;
-
 class Program
 {
     static void Main()
@@ -27,7 +26,6 @@ class Program
 
 <source lang="C#">
 using System;
-
 class Program
 {
     static void Main()
