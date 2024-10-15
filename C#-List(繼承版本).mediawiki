@@ -14,10 +14,9 @@ Generic 泛型
 * list.Sort()        :  幫你照順序排好List<T>內存的物件，儲存資料必須接上IComparable
 
 宣告物件
+
 <source lang="csharp">
-
-List<int> list = new List<int>();
-
+  List<int> list = new List<int>();
 </source>
 
 
