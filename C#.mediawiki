@@ -3,9 +3,7 @@
 第一種方式
 
 <source lang="csharp">
-
 using System;
-
 class Program
 {
     static void Main()
